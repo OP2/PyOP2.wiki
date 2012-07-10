@@ -5,7 +5,7 @@
 ```
 wajig install cython
 ```
-For the CUDA backen:
+For the CUDA backend:
 ```
 sudo pip install pycuda
 ```
