@@ -2,8 +2,22 @@
 
 ## Dependencies
 
+```
+wajig install cython
+```
+For the CUDA backen:
+```
+sudo pip install pycuda
+```
 For the OpenCL backend:
 ```
-wajig installs python-pyopencl python-antlr
-sudo pip install stringtemplate3 pycparser
+wajig install python-antlr
+sudo pip install stringtemplate3 pycparser pyopencl
+```
+
+## Building the Cython interface
+
+```
+export OP2_DIR=/path/to/op2/repo/op2
+python cython-setup.py build_ext --inplace
 ```
