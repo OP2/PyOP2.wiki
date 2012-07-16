@@ -1,5 +1,5 @@
 * Dependencies
-
+To run the sequential backend, you need
 - instant =apt-get install python-instant=
 - C compiler
 
