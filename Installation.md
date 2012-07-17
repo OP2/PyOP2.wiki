@@ -2,21 +2,26 @@
 
 ## Dependencies
 
+### Common
 ```
 wajig install cython
 ```
-For the sequential backend:
+### Sequential backend:
 ```
 sudo pip install petsc4py
 ```
-For the CUDA backend:
+### CUDA backend:
 ```
 sudo pip install pycuda
 ```
-For the OpenCL backend:
+### OpenCL backend:
 ```
 wajig install python-antlr
 sudo pip install stringtemplate3 pycparser pyopencl
+```
+### HDF5
+```
+wajig install libhdf5-mpi-dev python-h5py
 ```
 
 ## Building the Cython interface
