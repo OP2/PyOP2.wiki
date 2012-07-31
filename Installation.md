@@ -15,6 +15,18 @@ sudo pip install pycuda
 wajig install python-antlr
 sudo pip install stringtemplate3 pycparser pyopencl
 ```
+
+Installing the Intel OpenCL toolkit:
+
+```
+cd /tmp
+# install alien to convert the rpm to a deb package
+sudo apt-get install alien fakeroot
+wget http://registrationcenter.intel.com/irc_nas/2563/intel_sdk_for_ocl_applications_2012_x64.tgz
+tar xzf intel_sdk_for_ocl_applications_2012_x64.tgz
+fakeroot alien *.rpm
+sudo dpkg -i *.deb
+```
 ### HDF5
 ```
 wajig install libhdf5-mpi-dev python-h5py
