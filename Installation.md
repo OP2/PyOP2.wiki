@@ -6,10 +6,6 @@
 ```
 wajig install cython
 ```
-### Sequential backend:
-```
-sudo pip install petsc4py
-```
 ### CUDA backend:
 ```
 sudo pip install pycuda
