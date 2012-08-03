@@ -15,3 +15,33 @@ The function prototype for vector assembly will be:
 void kernel(double **A, double *x[mesh_dim], double **w0, ... , double **wX)
 ```
 
+## Mixed function spaces
+
+It is not possible to require the user kernel to assemble a single dense block when there is a mixed function space. Consider the case when pressure and velocity are present, and the local matrix has the form:
+```
+VV VV PV
+VV VV PV
+VP VP PP
+```
+
+It is not clear what it means for the user kernel to assemble a single entry of this matrix. The consensus is that it would instead be necessary to assemble matrices using four separate kernels that produce:
+
+```
+VV VV
+VV VV
+```
+
+```
+PV
+PV
+```
+
+```
+VP VP
+```
+
+```
+PP
+```
+
+Although this seems problematic, both because it would be hard to fuse these four kernels, and also because it seems that only a small amount of work is being done by each kernel whilst the same basis functions may need to be transferred multiple times. However, the size of each block will become large very quickly as dimension and order increase, and the amount of data input to each kernel is of order n whilst its output is order n^2, so the amount of data input to each kernel becomes insignificant.
