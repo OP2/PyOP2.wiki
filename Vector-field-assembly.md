@@ -16,6 +16,8 @@ The function prototype for vector assembly will be:
 void kernel(double **A, double *x[mesh_dim], double **w0, ... , double **wX)
 ```
 
+FFC must be suitably modified in order to access the local tensor in the correct way, by generating loop nests over dimensions of the field and using the loop indices to index into the correct dimension of the input and output entities.
+
 ## Mixed function spaces
 
 It is not possible to require the user kernel to assemble a single dense block when there is a mixed function space. Consider the case when pressure and velocity are present, and the local matrix has the form:
