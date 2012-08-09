@@ -46,7 +46,7 @@ The FFC demos are in the `demo` folder and are:
 * `weak_bcs_ffc.py`: Solves the Laplace equation on a square domain with strong and weak boundary conditions. The expected solution is `[1, 1, 1, 2, 2, 2, 3, 3, 3]`
 * `adv_diff.py`: Solves the advection-diffusion equation on a square domain. 
 
-The demos are all hard-coded to run with the sequential backend at present, but this can be altered by changing the paramter that is passed to `op2.init()`. All of them apart from `adv-diff.py` can be invoked with `python <demo-name>.py`
+The demos are all hard-coded to run with the sequential backend at present, but this can be altered by changing the paramter that is passed to `op2.init()`. All of them apart from `adv_diff.py` can be invoked with `python <demo-name>.py`
 
 # Running `adv_diff.py`
 
