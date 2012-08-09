@@ -23,7 +23,7 @@ bzr branch lp:~grm08/ffc/fluidity-pyop2
 These both need adding to your `PYTHONPATH` so that they are found ahead of the release versions of UFL and FFC (assuming you're in the folder where you branched UFL and FFC):
 
 ```
-export PYTHONPATH=\`pwd\`/ufl:\`pwd\`/ffc:$PYTHONPATH
+export PYTHONPATH=`pwd`/ufl:`pwd`/ffc:$PYTHONPATH
 ```
 
 You will also need the Triangle and gmsh programs to generate meshes. On Debian/Ubuntu:
