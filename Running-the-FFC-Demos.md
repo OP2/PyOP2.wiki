@@ -44,7 +44,7 @@ The FFC demos are in the `demo` folder and are:
 * `mass2d_triangle.py`: As `mass2d_ffc.py` but reads its mesh from a Triangle file
 * `laplace_ffc.py`: Solves the Laplace equation on a square domain with strong boundary conditions. The expected solution is `[1, 1, 1, 1.5, 1.5, 1.5, 2, 2, 2]`
 * `weak_bcs_ffc.py`: Solves the Laplace equation on a square domain with strong and weak boundary conditions. The expected solution is `[1, 1, 1, 2, 2, 2, 3, 3, 3]`
-* `adv_diff.py`: Solves the advection-diffusion equation on a square domain. There is no specific validation for this demo yet, but you should see the blob move a little to the right and diffuse so that it is green/blue by the time the simulation has finished running. Press q once to start the simulation, and q once to exit when it has finished.
+* `adv_diff.py`: Solves the advection-diffusion equation on a square domain. 
 
 The demos are all hard-coded to run with the sequential backend at present, but this can be altered by changing the paramter that is passed to `op2.init()`. All of them apart from `adv-diff.py` can be invoked with `python <demo-name>.py`
 
@@ -65,3 +65,5 @@ python adv_diff.py meshes/large
 ```
 
 Note that the parameter specifying the mesh is the prefix of the mesh files - that is, the path to the mesh files without the `.ele` or `.node` suffix attached.
+
+There is no specific validation for this demo yet, but you should see the blob move a little to the right and diffuse so that it is green/blue by the time the simulation has finished running. Press q once to start the simulation, and q once to exit when it has finished.
