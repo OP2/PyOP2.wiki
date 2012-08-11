@@ -5,6 +5,7 @@
 ### Common
 ```
 wajig install cython
+sudo pip install pyyaml
 ```
 ### CUDA backend:
 ```
