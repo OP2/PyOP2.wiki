@@ -14,10 +14,10 @@ You will need to get the Trunk revision of UFL:
 bzr branch lp:ufl
 ```
 
-And the Fluidity-PyOP2 branch of FFC:
+And the PyOP2 branch of FFC:
 
 ```
-bzr branch lp:~grm08/ffc/fluidity-pyop2
+bzr branch lp:~grm08/ffc/pyop2
 ```
 
 These both need adding to your `PYTHONPATH` so that they are found ahead of the release versions of UFL and FFC (assuming you're in the folder where you branched UFL and FFC):
