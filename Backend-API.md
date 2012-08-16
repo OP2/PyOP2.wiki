@@ -24,7 +24,8 @@ generate(self)
 Perform code generation using the kernel, iteration space and argument list. The generated code is returned as a string. Any caching of generated code is handled inside this method, so it is an internal implementation detail whether generation occurs in any given case or a cached version is returned.
 
 * *Do we want an options dictionary to pass generation options in at this layer?*
-* *Currently we don't have an API for the generated Kernel. This is probably required to make interoperability between runtime and static compiled systems work.*
+
+## Generated kernel signature
 
 Currently, the sequential and opencl backends do slightly different things.
 The sequential backend does not attempt to find unique dats (so it passes pointers to the same dat map pair multiple times).  For each direct dat or global in the par_loop call, the kernel just gets a pointer to the data.  For each indirect dat, the kernel gets a pointer to the data and a pointer to the map.  For each matrix argument the kernel gets a pointer to the matrix object, and for each (rowmap, colmap) pair a pointer to each of these.  Finally, the generated kernel gets pointers to the data of each known op2 Const object.  This is to ease code generation caching (since constant values can change between par_loop calls).  Note that Const objects are passed sorted lexicographically (so 'a_const' appears before 'b_const').
