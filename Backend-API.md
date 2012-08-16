@@ -33,7 +33,7 @@ So, for example, a generated kernel signature may look like.
 
 ~~~~{.c}
 void generated_kernel(T1 *direct_dat1, T2 *indirect_dat2, int *map2, T2 *indirect_dat3, int *map3,
-                      T4 *mat4, int *rmap4, int *cmap4, T5 *global5, T6 *global 6,
+                      T4 *mat4, int *rmap4, int *cmap4, T5 *global5, T6 *global6,
                       T7 *a_const, T8 *b_const, T9 *c_const);
 ~~~~
 
