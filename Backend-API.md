@@ -25,6 +25,12 @@ Perform code generation using the kernel, iteration space and argument list. The
 
 * *Do we want an options dictionary to pass generation options in at this layer?*
 
+~~~~{.python}
+compute(self)
+~~~~
+
+execute the ParLoop. Code generation is performed inside the compute call. 
+
 ## Generated kernel signature
 
 Currently, the sequential and opencl backends do slightly different things.
@@ -39,12 +45,6 @@ void generated_kernel(T1 *direct_dat1, T2 *indirect_dat2, int *map2, T2 *indirec
 ~~~~
 
 The opencl backend does more work.  It only passes unique dat map pairs to the generated kernel (the generated code knows about this).  The calling convention of the opencl generated kernel is.  For each unique dat, a pointer to the data.  For each unique read-only Global, a pointer to the data buffer.  For each unique reduction Global, a pointer to the allocated reduction buffer.  For each Constant, a pointer to the data buffer.  If the par_loop is direct the final argument is the set size.  If the par_loop is indirect we have a bunch more arguments.  For each unique indirect arg (plan->ninds) a pointer to plan->ind_map[offset].  For each indirect arg a pointer to plan->loc_map[offset].  For each unique matrix argument, a pointer to the data array and the CSR row and column pointers, followed by pointers to each of the rowmap, colmap maps for the matrix.  Now we pass the further plan data pointers, in order plan->ind_sizes, plan->ind_offs, plan->blkmap, plan->offset, plan->nelems, plan->nthrcol, plan->thrcol.  The final argument to the kernel is the block_offset.  The generated kernel is executed plan->ncolors times with the block_offset changing on each execution but all other arguments constant.
-
-~~~~{.python}
-compute(self)
-~~~~
-
-execute the ParLoop. Code generation is performed inside the compute call. 
 
 ##Minimal static data types.
 
