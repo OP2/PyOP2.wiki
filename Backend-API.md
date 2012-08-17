@@ -5,15 +5,15 @@ This is an attempt to standardise a backend API for PyOP2. The design objectives
 
 Currently, this structure follows the OpenCL backend more closely than the sequential backend, since I think the OpenCL backend is closer to allowing for the clean separation required.
 
+This proposal is based on the PyOP2 API which is documented at http://op2.github.com/PyOP2/. The op2 and base modules are particularly relevant as they document the public API of the library.
+
 ## ParLoop
 
 ~~~~{.python}
 backend.ParLoop(kernel, it_space, *args)
 ~~~~
 
-A ParLoop object records the kernel, iteration space and arguments of a kernel. We should have a base ParLoop class and then each backend should subclass ParLoop to implement its own generation routines. 
-
-* *We need to refer to the documentation for PyOP2 at this point in order that these arguments make some sense. Does such documentation actually exist?*
+A ParLoop object records the kernel, iteration space and arguments of a kernel. We should have a base ParLoop class and then each backend should subclass ParLoop to implement its own generation routines. At this stage, only the opencl backend actually implements ParLoop like this.
 
 The backend ParLoop must implement the following methods:
 
@@ -48,13 +48,13 @@ The opencl backend does more work.  It only passes unique dat map pairs to the g
 
 ##Minimal static data types.
 
-The implementations of Set, DataCarrier (and descendents) and possibly other types currently have validation decorators other built-in assumptions that force set sizes, data and other runtime-only data to exist and (to some extent) to be valid. Clearly in the static backend, this will not work. We can get around this by implementing a `static` backend which implements only the subset of properties which are required for code generation. A possible API to enable this to be used would to modify `op2.init`:
+The implementations of the OP2 objects in `pyop2.base` do none enforce the existence of set sizes, data and other runtime-only. Runtime-only methods are then added in `pyop2.runtime_base` and in the specific backend modules. This means that a static generator can operate by using the types directly from `pyop2.base` in combination with `ParLoop` from the backend for which code is to be generated. A possible API to enable this to be used would to modify `op2.init`:
 
 ~~~~{.python}
 op2.init(backend="opencl", static=True)
 ~~~~
 
-This would actually load the static backend, which would not implement `ParLoop`, and would then import `ParLoop` from the `opencl` module. For a certain amount of additional safety, it could then overwrite the `compute` method on `ParLoop` with an error message to prevent accidents.
+This would actually load the base backend, which would not implement `ParLoop`, and would then import `ParLoop` from the `opencl` module. For a certain amount of additional safety, it could then overwrite the `compute` method on `ParLoop` with an error message to prevent accidents.
 
 ##Runtime implementation.
 
