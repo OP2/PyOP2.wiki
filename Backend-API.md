@@ -5,7 +5,7 @@ This is an attempt to standardise a backend API for PyOP2. The design objectives
 
 Currently, this structure follows the OpenCL backend more closely than the sequential backend, since I think the OpenCL backend is closer to allowing for the clean separation required.
 
-This proposal is based on the PyOP2 API which is documented at http://op2.github.com/PyOP2/. The op2 and base modules are particularly relevant as they document the public API of the library.
+This proposal is based on the PyOP2 API which is documented at http://op2.github.com/PyOP2/. The user documentation section is particularly relevant as it documents the public API of the library.
 
 ## ParLoop
 
