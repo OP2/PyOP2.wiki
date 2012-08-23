@@ -2,7 +2,7 @@ This page discusses caching of plan objects and generated code regarding the Ope
 
 # plan object caching
 ## plan characterisation
-The main characteristics of a plan object are the following:
+The main characteristics of a plan object are:
 * partitioning of the iteration space, _ie_, number of partitions / partition size.
 * an execution scheme for the staging of data in local memory, _ie_, `ind` and `loc` maps.
 * an execution scheme for the par_loop, _ie_, `blockmap`, and block and thread colouring.
@@ -36,4 +36,37 @@ This canonical representation is laid as follows:
 
 # generated code caching
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis auctor auctor consectetur. Mauris in nisi at velit dignissim sodales. Quisque accumsan, nulla in suscipit venenatis, magna magna tempor mi, eu pulvinar augue mi sed orci. Phasellus mollis facilisis neque sit amet iaculis. Sed dolor tellus, iaculis vitae fringilla eget, hendrerit non metus. Etiam rhoncus tempor nisl non tincidunt. In fermentum dapibus justo a accumsan. Mauris feugiat, sapien a varius tempus, nulla nibh suscipit ante, ac rutrum tortor purus vehicula mauris. Nulla facilisi.
+The generated code for the execution of a `par_loop` depends on the characteristics of `ParLoopCall`:
+1. The user kernel as it is directly inlined in the generated code.
+2. The name of the user kernel function: affect the call statement inside the kernel stub.
+3. The type of `par_loop`: direct or indirect.
+4. The `Const` objects of the user program: argument of the kernel stub and user kernel.
+5. The dimension of `Const` objects (scalar or not): scalar const are passed by value to the user kernel while non scalar are passed as pointers.
+6. Argument type (Dat, Global, Mat): each type has specific generate code logic.
+7. Argument data type: affect type declaration for argument, local variables etc.
+8. Staged Dat argument dimension: affect staging code.
+9. Global reduction argument dimension: affect work-grou-wide reduction code.
+10. Staged Dat argument access mode: (R,RW: need staging-in code, RW,W: need staging-out code, INC: need coloured execution scheme.
+11. The unique Dat-Map pair: affect the number of `ind` map.
+12. The indirect Dat arguments: affect which `ind` and `loc` map used.
+13. Vec maps argument dimension: affect the code populating the local vec map array.
+14. The order of the arguments: affect the user kernel call statement.
+
+## parloop characterisation
+In order to cache generated code in the OpenCL backend; the canonical representation of a `ParLoopCall` wrt generated code caching comprises:
+* An md5 digest of the user_kernel code (before instrumentation) and of the user kernel name (1. and 2.)
+* For each `Const`: a tuple (name, is_scalar) (4. and 5.)
+* For each arguments:
+  * a tuple (type, dimension, access) (3.,6.,7.,8., 9., and 10.)
+  * an indirect description value: (-1) for global and direct dats, the position of the `Map` in the order of appearance of `Map`s in the arguments (3., 11., 12., and 14.)
+
+This canonical representation is laid as follows:
+```
+(user_kernel_code_and_name_digest, [(argtype, argdim, argacc, indvalue)], [(const_name, const_is_scalar)])
+```
+
+### notes
+* bug: the key does not include the iteration space extent!
+* bug: the key does not cover the vector map (13.)
+* note: the key is redundant wrt to (3.).
+* note: do we really need to pass indvalue for Globals and direct Dats since it is the last entry in the tuple.
