@@ -37,6 +37,7 @@ This canonical representation is laid as follows:
 # generated code caching
 
 The generated code for the execution of a `par_loop` depends on the characteristics of `ParLoopCall`:
+
 1. The user kernel as it is directly inlined in the generated code.
 2. The name of the user kernel function: affect the call statement inside the kernel stub.
 3. The type of `par_loop`: direct or indirect.
