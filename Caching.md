@@ -32,7 +32,7 @@ This canonical representation is laid as follows:
 ```
 
 ### notes
-* do we actually need to digest entire mapping values ? can we digest on the elements that are actually indexed ?
+* do we actually need to digest entire mapping values ? can we digest only the elements that are actually indexed ?
 
 # generated code caching
 
