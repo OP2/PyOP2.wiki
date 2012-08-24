@@ -6,6 +6,7 @@
 ```
 wajig install cython
 sudo pip install pyyaml
+sudo pip install argparse (python < 2.7)
 ```
 ### CUDA backend:
 ```
@@ -13,7 +14,7 @@ sudo pip install pycuda
 ```
 ### OpenCL backend:
 ```
-sudo pip install pycparser pyopencl
+sudo pip install pyopencl pycparser ply jinja2
 ```
 
 Installing the Intel OpenCL toolkit:
