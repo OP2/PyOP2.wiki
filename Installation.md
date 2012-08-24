@@ -13,8 +13,7 @@ sudo pip install pycuda
 ```
 ### OpenCL backend:
 ```
-wajig install python-antlr
-sudo pip install stringtemplate3 pycparser pyopencl
+sudo pip install pycparser pyopencl
 ```
 
 Installing the Intel OpenCL toolkit:
