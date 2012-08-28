@@ -65,7 +65,7 @@ In order to cache generated code in the OpenCL backend; the canonical representa
 
 This canonical representation is laid as follows:
 ```
-(user_kernel_code_and_name_digest, [(argtype, argdim, argacc, indvalue)], [(const_name, const_is_scalar)])
+(user_kernel_code_and_name_digest, extents, [(argtype, argdim, argacc, indvalue)], [(const_name, const_is_scalar)])
 ```
 
 ### notes
