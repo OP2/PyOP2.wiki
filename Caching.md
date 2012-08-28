@@ -52,14 +52,16 @@ The generated code for the execution of a `par_loop` depends on the characterist
 12. The indirect Dat arguments: affect which `ind` and `loc` map used.
 13. Vec maps argument dimension: affect the code populating the local vec map array.
 14. The order of the arguments: affect the user kernel call statement.
+15. The iteration space extents.
 
 ## parloop characterisation
 In order to cache generated code in the OpenCL backend; the canonical representation of a `ParLoopCall` wrt generated code caching comprises:
 * An md5 digest of the user_kernel code (before instrumentation) and of the user kernel name (1. and 2.)
+* When present the iteration space's extents (15.) or an empty tuple
 * For each `Const`: a tuple (name, is_scalar) (4. and 5.)
 * For each arguments:
   * a tuple (type, dimension, access) (3.,6.,7.,8., 9., and 10.)
-  * an indirect description value: (-1) for global and direct dats, the position of the `Map` in the order of appearance of `Map`s in the arguments (3., 11., 12., and 14.)
+  * an indirect description value: (-1) for global and direct dats, the position of the `Map` in the order of appearance of `Map`s in the arguments (3., 11., 12., and 14.), of the negative value of the map dimension for vector arguments (13.).
 
 This canonical representation is laid as follows:
 ```
@@ -67,7 +69,4 @@ This canonical representation is laid as follows:
 ```
 
 ### notes
-* bug: the key does not include the iteration space extent!
-* bug: the key does not cover the vector map (13.)
 * note: the key is redundant wrt to (3.).
-* note: do we really need to pass indvalue for Globals and direct Dats since it is the last entry in the tuple.
