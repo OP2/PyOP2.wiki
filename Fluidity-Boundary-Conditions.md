@@ -34,3 +34,8 @@
 * You just need to map from the global face number to the element local facet id which you need to get by finding the index of that facet in the `i`th row of face list.
 * Given that this is the way that we will always do integrals over `ds`, it may be worth cacheing that lookup.
 
+### Next steps (midday 26th Sep)
+
+* Modify Python state interface so that the mesh knows its coordinate field.
+* Add `face_list` and `face_element_list` to `Faces` in the Python state.
+* Try to compute the mapping described in the previous section.
