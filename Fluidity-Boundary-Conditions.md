@@ -26,3 +26,11 @@
 * The weak BCs way of doing this is described at: http://fenicsproject.org/documentation/dolfin/1.0.0/python/demo/pde/subdomains-poisson/python/documentation.html
 * if i understand correctly, fluidity has already created boundaries and assigned them IDs based on the input mesh - is that right?
 * however, that doesn't preclude us from supporting the fenics way of doing it, since we could always compute the subdomain specified anyway
+
+### Finding the right mappings to pass appropriate data to the local assembly kernel
+
+* `mesh%faces%face_list`: `face (i,j)` is the face in element `i` adjacent to element `j`. the `i`-th row of that sparsity is the list of facets of that element in local facet number order. `j` will be negative for a boundary facet, but you probably don't need to care about that.
+* `mesh%faces%face_element_list` gives you the element corresponding to a face. 
+* You just need to map from the global face number to the element local facet id which you need to get by finding the index of that facet in the `i`th row of face list.
+* Given that this is the way that we will always do integrals over `ds`, it may be worth cacheing that lookup.
+
