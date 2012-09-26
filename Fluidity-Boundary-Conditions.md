@@ -37,5 +37,5 @@
 ### Next steps (midday 26th Sep)
 
 * Modify Python state interface so that the mesh knows its coordinate field.
-* Add `face_list` and `face_element_list` to `Faces` in the Python state.
+* Add `face_list`, `boundary_ids` and `face_element_list` to `Faces` in the Python state.
 * Try to compute the mapping described in the previous section.
