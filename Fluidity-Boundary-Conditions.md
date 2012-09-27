@@ -50,4 +50,4 @@ To build the boundary data structures:
 
 * First uniquify `mesh.faces.boundary_ids` to get a list of the boundaries we need to build. 
 * Scan through the column indices for `face_list`. If an entry is negative, then that element/face is on the boundary.
-* For each element that is on the boundary, we add it to the correct boundary element set, and add the mappings to the global node numbers, and also the facet number to the facet number dat.
+* For each element that is on the boundary, we add it to the correct boundary element set. The correct set is looked up by looking up `face_list[i,j]` where `i` is the element and `j` is the negative index with the boundary, and using this to index into the `boundary_ids` array. The mappings to the global node numbers are simply looked up through `ndglno` for that element. The facet number is the index of `j` into the `i`-th row of `face_list` - this is add to the facet number dat.
