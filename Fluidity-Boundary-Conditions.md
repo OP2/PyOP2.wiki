@@ -38,8 +38,16 @@ https://code.launchpad.net/~grm08/fluidity/pyop2-bcs
 * You just need to map from the global face number to the element local facet id which you need to get by finding the index of that facet in the `i`th row of face list.
 * Given that this is the way that we will always do integrals over `ds`, it may be worth cacheing that lookup.
 
-### Next steps (midday 26th Sep)
+### Setting up boundary meshes
 
-* Modify Python state interface so that the mesh knows its coordinate field.
-* Add `face_list`, `boundary_ids` and `face_element_list` to `Faces` in the Python state.
-* Try to compute the mapping described in the previous section.
+We need:
+
+* An OP2 Set of elements for each boundary. 
+* A Dat on this set containing the local face number of the face that is on the boundary, which agrees with the UFC specification on facet numbering. 
+* A mapping from the local element numbers of each boundary element to the global node numbers.
+
+To build the boundary data structures:
+
+* First uniquify `mesh.faces.boundary_ids` to get a list of the boundaries we need to build. 
+* Scan through the column indices for `face_list`. If an entry is negative, then that element/face is on the boundary.
+* For each element that is on the boundary, we add it to the correct boundary element set, and add the mappings to the global node numbers, and also the facet number to the facet number dat.
