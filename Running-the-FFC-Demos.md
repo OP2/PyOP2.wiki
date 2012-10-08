@@ -17,7 +17,7 @@ bzr branch lp:ufl
 And the PyOP2 branch of FFC:
 
 ```
-bzr branch lp:~grm08/ffc/pyop2
+bzr branch lp:~mapdes/ffc/pyop2
 ```
 
 These both need adding to your `PYTHONPATH` so that they are found ahead of the release versions of UFL and FFC (assuming you're in the folder where you branched UFL and FFC):
