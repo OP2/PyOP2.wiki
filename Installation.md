@@ -17,6 +17,8 @@ sudo pip install pycuda
 sudo pip install pyopencl pycparser ply jinja2 mako
 ```
 
+If you want to be able to use `switch`/`case` statements in your kernels, you need to apply this patch to your pycparser: http://code.google.com/p/pycparser/issues/detail?id=79
+
 Installing the Intel OpenCL toolkit:
 
 ```
