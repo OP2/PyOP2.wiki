@@ -14,7 +14,7 @@ sudo pip install pycuda
 ```
 ### OpenCL backend:
 ```
-sudo pip install pyopencl pycparser ply jinja2
+sudo pip install pyopencl pycparser ply jinja2 mako
 ```
 
 Installing the Intel OpenCL toolkit:
