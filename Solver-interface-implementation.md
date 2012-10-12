@@ -275,5 +275,7 @@ typedef op_mat_core * op_mat;
 * `zero(self)`: Zeroes all entries in the matrix
 * `zero_rows(self, rows, v)`: Zeroes all the rows in the `rows` list and sets the diagonal entry to `v`.
 * `assemble(self)`: Calls the PETSc matrix assembly begin and end routines to assemble the matrix throigh `core.op_mat_assemble`.
-* `array(self)`: property that returns the value array of the matrix wrapped in a numpy array
-* `restore_array(self)`:
+* `array(self)`: property that returns the value array of the matrix wrapped in a numpy array. As far as I can determine, the semantics of this mean that PETSc no longer considers itself the owner of the array: http://www.mcs.anl.gov/petsc/petsc-current/docs/manualpages/Mat/MatGetArray.html#MatGetArray
+* `restore_array(self)`: Relinquishes ownership of the array data after `array()` has been called and there is no longer any need to access the array data.
+* `cptr(self)`: Returns a C pointer to `_handle` (an `op_mat`) so that the sequential backend can pass it to `op_mat_addto`
+* `values(self)`: Returns a dense numpy array containing the matrix values.
