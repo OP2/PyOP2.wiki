@@ -245,7 +245,10 @@ typedef struct {
 
 typedef op_sparsity_core * op_sparsity;
 ```
-* TBC
+* `__cinit__(self,sparsity)`: Takes an `op2.Sparsity` object and uses it to instantiate the core `op_sparsity` to be stored in `self._handle`. This involves picking out the pointers to the C-Layer maps referenced in the sparsity, and then calls the C-layer `op_decl_sparsity_core`. The main function of `op_decl_sparsity_core` is to perform some argument checking, and then construct the sparsity pattern by calling `op_build_sparsity_pattern`.
+* `total_nz(self)`: returns the total number of nonzero elements in the sparsity pattern.
+* `rowptr(self)`: returns a numpy array wrapping the `rowptr` member of the `_handle`
+* `colidx(self)`: returns a numpy array wrapping the `colidx` member of the `_handle`
 
 The `core.op_mat` is implemented with the following methods and members:
 
