@@ -77,7 +77,7 @@ void destroy_ksp(void *ksp)
 #endif
 }
 
-int get_converged_reason(void *ksp)
+int ksp_get_converged_reason(void *ksp)
 {
   KSPConvergedReason reason;
   KSPGetConvergedReason((KSP)ksp, &reason);
@@ -166,7 +166,7 @@ class ksp_solver:
         petsc.ksp_solve(self._ksp, cA._handle, cx._handle, cb._handle)
 
     def get_converged_reason(self):
-        return petsc.get_converged_reason(self._ksp)
+        return petsc.ksp_get_converged_reason(self._ksp)
 
     def get_iteration_number(self):
         return petsc.ksp_get_iteration_number(self._ksp)
