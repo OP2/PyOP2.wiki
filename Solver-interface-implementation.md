@@ -60,7 +60,7 @@ The class `ksp_solver` is an example implementation of a backend that uses the P
 A bare minimum C interface would contain the following functions:
 
 ```c
-void* op_create_ksp()
+void* create_ksp()
 {
   KSP ksp;
   KSPCreate(PETSC_COMM_WORLD,&ksp);
@@ -68,7 +68,7 @@ void* op_create_ksp()
   return (void*)ksp;
 }
 
-void op_destroy_ksp(void *ksp)
+void destroy_ksp(void *ksp)
 {
 #if (PETSC_VERSION_MAJOR == 3 && PETSC_VERSION_MINOR >= 2)
   KSPDestroy((KSP*)(&ksp));
@@ -77,43 +77,43 @@ void op_destroy_ksp(void *ksp)
 #endif
 }
 
-int op_get_converged_reason(void *ksp)
+int get_converged_reason(void *ksp)
 {
   KSPConvergedReason reason;
   KSPGetConvergedReason((KSP)ksp, &reason);
   return (int)reason;
 }
 
-int op_ksp_get_iteration_number(void *ksp)
+int ksp_get_iteration_number(void *ksp)
 {
   int its;
   KSPGetIterationNumber((KSP)ksp, &its);
   return its;
 }
 
-void op_ksp_set_type(void *ksp, const char *type)
+void ksp_set_type(void *ksp, const char *type)
 {
   KSPSetType((KSP)ksp, type);
 }
 
-void* op_ksp_get_pc(void *ksp)
+void* ksp_get_pc(void *ksp)
 {
   PC pc;
   KSPGetPC((KSP)ksp, &pc);
   return (void*)pc;
 }
 
-void op_pc_set_type(void *pc, const char *type)
+void pc_set_type(void *pc, const char *type)
 {
   PCSetType((PC)pc, type);
 }
 
-void op_ksp_set_tolerances(void *ksp, double rtol, double atol, double dtol, int maxits)
+void ksp_set_tolerances(void *ksp, double rtol, double atol, double dtol, int maxits)
 {
   KSPSetTolerances((KSP)ksp, rtol, atol, dtol, maxits);
 }
 
-void op_ksp_solve(void *ksp, op_mat mat, op_dat x, op_dat b)
+void ksp_solve(void *ksp, op_mat mat, op_dat x, op_dat b)
 {
   assert( mat && b && x );
 
@@ -139,11 +139,11 @@ class ksp_solver:
     cdef void * _pc
 
     def __cinit__(self):
-        self._ksp = petsc.op_create_ksp()
-        self._pc = petsc.op_ksp_get_pc(self._ksp)
+        self._ksp = petsc.create_ksp()
+        self._pc = petsc.ksp_get_pc(self._ksp)
 
     def __dealloc__(self):
-        petsc.op_destroy_ksp(self._ksp)
+        petsc.destroy_ksp(self._ksp)
 
     def set_parameters(self, parameters):
         ksptype = parameters['linear_solver']
@@ -153,9 +153,9 @@ class ksp_solver:
         dtol    = parameters['divergence_tolerance']
         maxits  = parameters['maximum_iterations']
 
-        petsc.op_ksp_set_type(self._ksp, ksptype)
-        petsc.op_pc_set_type(self._pc, pctype)
-        petsc.op_ksp_set_tolerances(self._ksp, rtol, atol, dtol, maxits)
+        petsc.ksp_set_type(self._ksp, ksptype)
+        petsc.pc_set_type(self._pc, pctype)
+        petsc.ksp_set_tolerances(self._ksp, rtol, atol, dtol, maxits)
 
     def solve(self, A, x, b):
         cdef op_mat cA
@@ -163,11 +163,11 @@ class ksp_solver:
         cA = A._c_handle
         cx = x._c_handle
         cb = b._c_handle
-        petsc.op_ksp_solve(self._ksp, cA._handle, cx._handle, cb._handle)
+        petsc.ksp_solve(self._ksp, cA._handle, cx._handle, cb._handle)
 
     def get_converged_reason(self):
-        return petsc.op_get_converged_reason(self._ksp)
+        return petsc.get_converged_reason(self._ksp)
 
     def get_iteration_number(self):
-        return petsc.op_ksp_get_iteration_number(self._ksp)
+        return petsc.ksp_get_iteration_number(self._ksp)
 ```
