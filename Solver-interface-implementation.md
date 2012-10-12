@@ -245,7 +245,7 @@ typedef struct {
 
 typedef op_sparsity_core * op_sparsity;
 ```
-* `__cinit__(self,sparsity)`: Takes an `op2.Sparsity` object and uses it to instantiate the core `op_sparsity` to be stored in `self._handle`. This involves picking out the pointers to the C-Layer maps referenced in the sparsity, and then calls the C-layer `op_decl_sparsity_core`. The main function of `op_decl_sparsity_core` is to perform some argument checking, and then construct the sparsity pattern by calling `op_build_sparsity_pattern`.
+* `__cinit__(self,sparsity)`: Takes an `op2.Sparsity` object and uses it to instantiate the core `op_sparsity` to be stored in `self._handle`. This involves picking out the pointers to the C-Layer maps referenced in the sparsity, and then calls the C-layer `op_decl_sparsity_core`. The main function of `op_decl_sparsity_core` is to perform some argument checking, and then construct the sparsity pattern by calling `op_build_sparsity_pattern` - this constructs the `rowptr` and `colidx` arrays.
 * `total_nz(self)`: returns the total number of nonzero elements in the sparsity pattern.
 * `rowptr(self)`: returns a numpy array wrapping the `rowptr` member of the `_handle`
 * `colidx(self)`: returns a numpy array wrapping the `colidx` member of the `_handle`
@@ -270,3 +270,6 @@ typedef struct
 
 typedef op_mat_core * op_mat;
 ```
+* `_nnzeros`: This stores the total number of nonzeroes in the matrix - this is a multiple of the sparsity `total_nz` property, since the matrix entries may have dimension greater than 1
+* `__cinit__(self, mat)`: Takes an `op2.Mat` object and initialises a C-layer `op_mat` object from it by calling `op_decl_mat`. This creates either an `MPIAIJ` or `SeqAIJ` PETSc matrix object with the given sparsity, depending on whether there is more than one MPI process.
+* `zero(self)`: 
