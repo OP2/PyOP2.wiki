@@ -171,3 +171,28 @@ class ksp_solver:
     def get_iteration_number(self):
         return petsc.ksp_get_iteration_number(self._ksp)
 ```
+
+An `op2.Solver` object that makes use of the `ksp_solver` class would look like the following (noting that this doesn't include a method for configuring different backends, but illustrates how the `Solver` object would interface with the backend solver object): 
+
+```python
+_DEFAULT_SOLVER_PARAMETERS = {'linear_solver':      'cg',
+                              'preconditioner':     'jacobi',
+                              'relative_tolerance': 1.0e-5,
+                              'absolute_tolerance': 1.0e-50,
+                              'divergence_tolerance': 1.0e+4,
+                              'maximum_iterations': 10000 }
+
+class Solver(object):
+    def __init__(self, parameters=None):
+        self.parameters = parameters or _DEFAULT_SOLVER_PARAMETERS.copy()
+        self._ksp_solver = core.ksp_solver()
+
+    def solve(self, A, x, b):
+        self._ksp_solver.set_parameters(self.parameters)
+        self._ksp_solver.solve(A, x, b)
+        reason = self._ksp_solver.get_converged_reason()
+        its = self._ksp_solver.get_iteration_number()
+        print "Converged reason", reason
+        print "Iterations", its
+
+```
