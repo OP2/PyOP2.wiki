@@ -321,6 +321,18 @@ The PyOP2 `Mat` object constructs an underlying `core.op_mat` object when its `_
         return self._lib_handle
 ```
 
+The PyOP2 `Sparsity` object behaves similarly:
+
+```python
+    @property
+    def _c_handle(self):
+        if self._lib_handle is None:
+            key = (self._rmaps, self._cmaps, self._dims)
+            self._lib_handle = _sparsity_cache.get(key) or core.op_sparsity(self)
+            _sparsity_cache[key] = self._lib_handle
+        return self._lib_handle
+```
+
 ## Proposed changes
 
 The `op_sparsity` and `op_mat` declarations in `op_lib_core.pyx` need to be replaced with linear algebra backend-specific interfaces that contain code necessary to interact with the library without depending on any code specific to the cpp-matrices branch. As with the solver interface, the correct interface object will need to be instantiated depending on the OP2 configuration.
@@ -329,3 +341,15 @@ For example: we may begin by replacing `op_mat` and `op_sparsity` with a generic
 
 The `mat_utils.cxx` stub will need changing so that instead of operating on `op_mat` objects, it accepts and works with PETSc `Mat` objects instead. Similarly, the `cptr` method of `petsc_mat` should return a pointer to the PETSc `Mat` rather than an `op_mat`. The `op_mat_addto*` functions will also take a PETSc `Mat` instead of an `op_mat`. These should be relatively simple changes, since the current implementations that take `op_mat` objects have to unbox the `Mat` objects from the `op_mat`s.
 
+Additionally, the PyOP2 `Mat` object will need to construct a `petsc_mat` instead of a `core.op_mat`:
+
+```python
+
+    @property
+    def _c_handle(self):
+        if self._lib_handle is None:
+            self._lib_handle = petsc.petsc_mat(self)
+        return self._lib_handle
+```
+
+However, the PyOP2 `Sparsity` object may not need another object at the linear algebra backend layer, since its members may be generic across backends. In this case, the sparsity-building functions that are presently written in C in the cpp-matrices branch may be ported into the Python `Sparsity` class implementation.
