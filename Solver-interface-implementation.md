@@ -49,9 +49,9 @@ For each solver backend, a Python class will be created. The correct class for t
 * `__init__(self)`: Performs any backend-specific initialisation
 * `__dealloc__(self)`: Performs backend-specific cleanup
 * `set_parameters(self, parameters)`: Takes a dict of parameters and sets these parameters in the linear algebra backend accordingly. Parameters include `'linear_solver'` (the solver algorithm, e.g. `'cg'` or `'gmres'`), `'preconditioner'` (the preconditioner, e.g. `'jacobi'` or `'ilu'`), tolerances including `'relative_tolerance'`, `'absolute_tolerance'`, and `'divergence_tolerance'`, and `'maximum_iterations'`, the number of iterations to stop at if convergence is not achieved.
-*`solve(self, A, x, b)`: Solves the system `Ax = b` using the backend.
-*`get_converged_reason(self)`: Returns the reason the iteration terminated in the previous solve. It is an error to call this method if there was no previous solve.
-*`get_iteration_number(self)`: Returns the number of iterations executed in the previous solve. It is an error to call this method if there was no previous solve.
+* `solve(self, A, x, b)`: Solves the system `Ax = b` using the backend.
+* `get_converged_reason(self)`: Returns the reason the iteration terminated in the previous solve. It is an error to call this method if there was no previous solve.
+* `get_iteration_number(self)`: Returns the number of iterations executed in the previous solve. It is an error to call this method if there was no previous solve.
 
 ## PETSc backend example
 
