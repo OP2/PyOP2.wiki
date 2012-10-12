@@ -272,4 +272,8 @@ typedef op_mat_core * op_mat;
 ```
 * `_nnzeros`: This stores the total number of nonzeroes in the matrix - this is a multiple of the sparsity `total_nz` property, since the matrix entries may have dimension greater than 1
 * `__cinit__(self, mat)`: Takes an `op2.Mat` object and initialises a C-layer `op_mat` object from it by calling `op_decl_mat`. This creates either an `MPIAIJ` or `SeqAIJ` PETSc matrix object with the given sparsity, depending on whether there is more than one MPI process.
-* `zero(self)`: 
+* `zero(self)`: Zeroes all entries in the matrix
+* `zero_rows(self, rows, v)`: Zeroes all the rows in the `rows` list and sets the diagonal entry to `v`.
+* `assemble(self)`: Calls the PETSc matrix assembly begin and end routines to assemble the matrix throigh `core.op_mat_assemble`.
+* `array(self)`: property that returns the value array of the matrix wrapped in a numpy array
+* `restore_array(self)`:
