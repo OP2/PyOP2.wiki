@@ -225,7 +225,6 @@ The main change that we would need to be aware of is the removal of the `op_spar
 At the moment, the core interface implements the `core.op_sparsity` with the following members and methods:
 
 * `cdef core.op_sparsity _handle`. This is a handle to a C-layer `op_sparsity` object, which has the following structure:
-
 ```c
 typedef struct {
   op_map *rowmaps;              /* row maps */
