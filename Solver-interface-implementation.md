@@ -219,3 +219,52 @@ Note that this implementation is presently tangled up in the cpp-matrices implem
 Since we have decided not to integrate the matrix support into the OP2-Common master branch, we need to move all the matrix functionality into PyOP2. The above PETSc implementation theoretically has dependencies on code that is only in the cpp-matrices branch, but this could all be moved into PyOP2 so that we could make this work with the master branch.
 
 The main change that we would need to be aware of is the removal of the `op_sparsity` and `op_mat` data types. The change in PyOP2 would probably involve the linear algebra backend interface being used to construct sparsity and matrix objects that it supports instead.
+
+## Present interface
+
+At the moment, the core interface implements the `core.op_sparsity` with the following members and methods:
+
+* `cdef core.op_sparsity _handle`. This is a handle to a C-layer `op_sparsity` object, which has the following structure:
+
+```c
+typedef struct {
+  op_map *rowmaps;              /* row maps */
+  op_map *colmaps;              /* column maps */
+  int nmaps;                    /* number of maps */
+  int dim[2];
+  size_t nrows;       /* number of rows */
+  size_t ncols;       /* number of columns */
+  int    *d_nnz;      /* vector of number of nonzeros per row in
+                       * diagonal subblock */
+  int    *o_nnz;      /* vector of number of nonzeros per row in
+                       * off-diagonal subblock */
+  int    total_nz;    /* total nonzeros in the pattern sum(d_nnz + o_nnz) */
+  int    *rowptr;     /* csr row pointer (accumulation of d_nnz and o_nnz) */
+  int    *colidx;     /* csr column indices for each row */
+  char const *name;   /* name of dataset */
+} op_sparsity_core;
+
+typedef op_sparsity_core * op_sparsity;
+```
+* TBC
+
+The `core.op_mat` is implemented with the following methods and members:
+
+* `cdef core.op_mat _handle`. This is a handle to a C-layer `op_mat` object, which has the following structure:
+```c
+typedef struct
+{
+  int         index;  /* index */
+  int         dim[2], /* dimension of data */
+              size;   /* size of each element in dataset */
+  void*       mat;    /* handle to matrix object from 3rd party library */
+  void*       mat_array;        /* handle to matrix value from 3rd party library */
+  char const *type,   /* datatype */
+             *name;   /* name of matrix */
+  op_sparsity sparsity;         /* sparsity structure */
+  char       *data;   /* matrix entries (device) */
+  char       *lma_data;         /* matrix entries in LMA form (device) */
+} op_mat_core;
+
+typedef op_mat_core * op_mat;
+```
