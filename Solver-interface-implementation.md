@@ -196,3 +196,15 @@ class Solver(object):
         print "Iterations", its
 
 ```
+
+### Demo implementation
+
+TBC
+
+### Why not PETSc4py?
+
+TBC
+
+# Implementation using master branch of OP2-Common
+
+TBC
