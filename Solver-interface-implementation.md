@@ -199,12 +199,23 @@ class Solver(object):
 
 ### Demo implementation
 
-TBC
+An implementation of the PETSc backend in this form for the sequential OP2 backend is in the following two branches:
+
+* For the OP2-Common side of things: https://github.com/OP2/OP2-Common/tree/cpp-matrices-solve-options
+* On the PyOP2 side: https://github.com/OP2/PyOP2/tree/solver-object
+
+Note that this implementation is presently tangled up in the cpp-matrices implementation, but there is no definite need for all the code in cpp-matrices - this was the easiest place to build this experimental implementation quickly.
 
 ### Why not PETSc4py?
 
-TBC
+* For our use case, we only need to access a small subset of PETSc's functionality. 
+* PETSc4py covers a much larger set of PETSc, but it is much more complicated than the simple PETSc implementation proposed here. 
+* Additionally, PETSc4py doesn't provide a way to directly access the matrix data, which is a requirement for PyOP2.
+* Thus in order to make use of PETSc4py, it would have to be forked. This is slightly scary, since there is little documentation for PETSc4py, and it mirrors all of PETSc's data structures, so we'd be restricted to a specific PETSc version in our fork, and having to keep maintaining our fork for newer versions of PETSc.
+* Summary: using PETSc4py looks like much harder work for our use case.
 
 # Implementation using master branch of OP2-Common
 
-TBC
+Since we have decided not to integrate the matrix support into the OP2-Common master branch, we need to move all the matrix functionality into PyOP2. The above PETSc implementation theoretically has dependencies on code that is only in the cpp-matrices branch, but this could all be moved into PyOP2 so that we could make this work with the master branch.
+
+The main change that we would need to be aware of is the removal of the `op_sparsity` and `op_mat` data types. The change in PyOP2 would probably involve the linear algebra backend interface being used to construct sparsity and matrix objects that it supports instead.
