@@ -317,3 +317,5 @@ The `op_sparsity` and `op_mat` declarations in `op_lib_core.pyx` need to be repl
 
 For example: we may begin by replacing `op_mat` and `op_sparsity` with a generic `sparsity` Python class, and a PETSc-specific `petsc_mat` class. The Python `sparsity` class could be generic since the current `op_sparsity` used in the cpp-matrices branch doesn't have any PETSc-specific functionality. The `petsc_mat` class will present the same interface as the current `core.op_mat`, but will call methods to create the matrix and manipulate it through a small C stub, in a similar fashion to the stub for accessing PETSc's `KSP*` methods in the example above.
 
+The `mat_utils.cxx` stub will need changing so that instead of operating on `op_mat` objects, it accepts and works with PETSc `Mat` objects instead. Similarly, the `cptr` method of `petsc_mat` should return a pointer to the PETSc `Mat` rather than an `op_mat`. The `op_mat_addto*` functions will also take a PETSc `Mat` instead of an `op_mat`. These should be relatively simple changes, since the current implementations that take `op_mat` objects have to unbox the `Mat` objects from the `op_mat`s.
+
