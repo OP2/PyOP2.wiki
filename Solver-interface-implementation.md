@@ -26,7 +26,109 @@ Solver options can be set by updating the parameters, for example:
 solver.parameters.update({'type' : 'cg', 'preconditioner' : ..., ...})
 ```
 
+When it comes to solving a system, the user uses:
+
+```python
+# A is an op2.Mat object, x and b are op2.Dat objects
+solver.solve(A, x, b)
+```
+
+Subsequently, the user might enquire about the solve:
+
+```python
+solver.get_iteration_number() # Return the number of iterations executed
+solver.get_converged_reason() # Return the reason the iteration stopped
+```
+
+These are modelled on PETSc's convergence reasons, which is probably adequate for now, but could be revisited in the future.
+
 # Planned implementation
+
+For each solver backend, a Python class will be created. The correct class for the chosen backend will be instantiated by the `op2.Solver` class when it is constructed. The interface for the backend objects involves defining the following methods:
+
+* `__init__(self)`: Performs any backend-specific initialisation
+* `__dealloc__(self)`: Performs backend-specific cleanup
+* `set_parameters(self, parameters)`: Takes a dict of parameters and sets these parameters in the linear algebra backend accordingly. Parameters include `'linear_solver'` (the solver algorithm, e.g. `'cg'` or `'gmres'`), `'preconditioner'` (the preconditioner, e.g. `'jacobi'` or `'ilu'`), tolerances including `'relative_tolerance'`, `'absolute_tolerance'`, and `'divergence_tolerance'`, and `'maximum_iterations'`, the number of iterations to stop at if convergence is not achieved.
+*`solve(self, A, x, b)`: Solves the system `Ax = b` using the backend.
+*`get_converged_reason(self)`: Returns the reason the iteration terminated in the previous solve. It is an error to call this method if there was no previous solve.
+*`get_iteration_number(self)`: Returns the number of iterations executed in the previous solve. It is an error to call this method if there was no previous solve.
+
+## PETSc backend example
+
+The class `ksp_solver` is an example implementation of a backend that uses the PETSc KSP libraries. It is implemented as a Cython interface over a C glue layer that abstracts away a lot of the data types used in PETSc. The C layer shields the Cython implementation from having to be aware of the structure of PETSc data structures, which would otherwise need duplicating into a Cython header file.
+
+A bare minimum C interface would contain the following functions:
+
+```C
+void* op_create_ksp()
+{
+  KSP ksp;
+  KSPCreate(PETSC_COMM_WORLD,&ksp);
+  KSPSetFromOptions(ksp);
+  return (void*)ksp;
+}
+
+void op_destroy_ksp(void *ksp)
+{
+#if (PETSC_VERSION_MAJOR == 3 && PETSC_VERSION_MINOR >= 2)
+  KSPDestroy((KSP*)(&ksp));
+#else
+  KSPDestroy((KSP)ksp);
+#endif
+}
+
+int op_get_converged_reason(void *ksp)
+{
+  KSPConvergedReason reason;
+  KSPGetConvergedReason((KSP)ksp, &reason);
+  return (int)reason;
+}
+
+int op_ksp_get_iteration_number(void *ksp)
+{
+  int its;
+  KSPGetIterationNumber((KSP)ksp, &its);
+  return its;
+}
+
+void op_ksp_set_type(void *ksp, const char *type)
+{
+  KSPSetType((KSP)ksp, type);
+}
+
+void* op_ksp_get_pc(void *ksp)
+{
+  PC pc;
+  KSPGetPC((KSP)ksp, &pc);
+  return (void*)pc;
+}
+
+void op_pc_set_type(void *pc, const char *type)
+{
+  PCSetType((PC)pc, type);
+}
+
+void op_ksp_set_tolerances(void *ksp, double rtol, double atol, double dtol, int maxits)
+{
+  KSPSetTolerances((KSP)ksp, rtol, atol, dtol, maxits);
+}
+
+void op_ksp_solve(void *ksp, op_mat mat, op_dat x, op_dat b)
+{
+  assert( mat && b && x );
+
+  Vec p_b = op_create_vec(b);
+  Vec p_x = op_create_vec(x);
+  Mat A = (Mat) mat->mat;
+
+  KSPSetOperators((KSP)ksp,A,A,DIFFERENT_NONZERO_PATTERN);
+  KSPSolve((KSP)ksp,p_b,p_x);
+
+  op_destroy_vec(p_b, b);
+  op_destroy_vec(p_x, x);
+}
+```
+
 
 ```python
 class ksp_solver:
