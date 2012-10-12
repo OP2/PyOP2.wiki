@@ -310,3 +310,7 @@ void assemble_mat(op_mat mat)
     op_mat_assemble(mat);
 }
 ```
+
+## Proposed changes
+
+Indeed!
