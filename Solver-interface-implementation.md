@@ -1,9 +1,9 @@
 As discussed in Issue #68 we should provide an interface to solvers that meets the
 following constraints:
 
-x. The interface should allow the use of different solver backends
-x. There must be a way to pass options to the solver.
-x. The interface should be exposed to Fluidity users using a similar interface
+1. The interface should allow the use of different solver backends
+2. There must be a way to pass options to the solver.
+3. The interface should be exposed to Fluidity users using a similar interface
 to that provided by Dolfin
 
 # Planned user interface
