@@ -313,4 +313,7 @@ void assemble_mat(op_mat mat)
 
 ## Proposed changes
 
-Indeed!
+The `op_sparsity` and `op_mat` declarations in `op_lib_core.pyx` need to be replaced with linear algebra backend-specific interfaces that contain code necessary to interact with the library without depending on any code specific to the cpp-matrices branch. As with the solver interface, the correct interface object will need to be instantiated depending on the OP2 configuration.
+
+For example: we may begin by replacing `op_mat` and `op_sparsity` with a generic `sparsity` Python class, and a PETSc-specific `petsc_mat` class. The Python `sparsity` class could be generic since the current `op_sparsity` used in the cpp-matrices branch doesn't have any PETSc-specific functionality. The `petsc_mat` class will present the same interface as the current `core.op_mat`, but will call methods to create the matrix and manipulate it through a small C stub, in a similar fashion to the stub for accessing PETSc's `KSP*` methods in the example above.
+
