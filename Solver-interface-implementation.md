@@ -59,7 +59,7 @@ The class `ksp_solver` is an example implementation of a backend that uses the P
 
 A bare minimum C interface would contain the following functions:
 
-```C
+```c
 void* op_create_ksp()
 {
   KSP ksp;
