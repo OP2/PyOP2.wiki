@@ -274,8 +274,39 @@ typedef op_mat_core * op_mat;
 * `__cinit__(self, mat)`: Takes an `op2.Mat` object and initialises a C-layer `op_mat` object from it by calling `op_decl_mat`. This creates either an `MPIAIJ` or `SeqAIJ` PETSc matrix object with the given sparsity, depending on whether there is more than one MPI process.
 * `zero(self)`: Zeroes all entries in the matrix
 * `zero_rows(self, rows, v)`: Zeroes all the rows in the `rows` list and sets the diagonal entry to `v`.
-* `assemble(self)`: Calls the PETSc matrix assembly begin and end routines to assemble the matrix throigh `core.op_mat_assemble`.
+* `assemble(self)`: Calls the PETSc matrix assembly begin and end routines to assemble the matrix throigh `core.op_mat_assemble`. This is called by the OpenCL backend to put the matrix in the assembled statement, even though it does not call `MatSetValues` by any path.
 * `array(self)`: property that returns the value array of the matrix wrapped in a numpy array. As far as I can determine, the semantics of this mean that PETSc no longer considers itself the owner of the array: http://www.mcs.anl.gov/petsc/petsc-current/docs/manualpages/Mat/MatGetArray.html#MatGetArray
 * `restore_array(self)`: Relinquishes ownership of the array data after `array()` has been called and there is no longer any need to access the array data.
 * `cptr(self)`: Returns a C pointer to `_handle` (an `op_mat`) so that the sequential backend can pass it to `op_mat_addto`
 * `values(self)`: Returns a dense numpy array containing the matrix values.
+
+In addition to the objects presented to the Python interface, there are also `addto` functions that are exposed such that the sequential backend can call them in the generated code. These are:
+
+* `op_mat_addto_scalar( op_mat mat, const void* value, int row, int col )`: Add the `value` into the entry at (`row`,`col`) in the matrix `mat`. Calls the PETSc `MatSetValues` interface.
+* `op_mat_addto( op_mat mat, const void* values, int nrows, const int *irows, int ncols, const int *icols )`: Adds a vector of `values` to the entries pointed to by `irows` and `icols` into `mat`. Calls the PETSc `MatSetValues` interface.
+* `op_mat_assemble( op_mat mat )`: Calls the Petsc `MatAssemblyBegin` and `MatAssemblyEnd` interfaces to assemble the matrix after the addtos have been performed.
+
+These functions are exposed to the generated code through `mat_utils.cxx`, which Instant compiles and links with the generated code:
+
+```c
+
+#include "op_lib_mat.h"
+#include "mat_utils.h"
+
+void addto_scalar(op_mat mat, const void *value, int row, int col)
+{
+  op_mat_addto_scalar(mat, value, row, col);
+}
+
+void addto_vector(op_mat mat, const void *values,
+                  int nrows, const int *irows,
+                  int ncols, const int *icols)
+{
+    op_mat_addto(mat, values, nrows, irows, ncols, icols);
+}
+
+void assemble_mat(op_mat mat)
+{
+    op_mat_assemble(mat);
+}
+```
