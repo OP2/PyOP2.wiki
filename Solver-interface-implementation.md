@@ -129,18 +129,21 @@ void op_ksp_solve(void *ksp, op_mat mat, op_dat x, op_dat b)
 }
 ```
 
+Assuming we then create a Cython header file called `_op_lib_petsc.pxd` for all these functions, we can then implement the `ksp_solver` object as:
 
 ```python
+cimport _op_lib_petsc as petsc
+
 class ksp_solver:
     cdef void * _ksp
     cdef void * _pc
 
     def __cinit__(self):
-        self._ksp = core.op_create_ksp()
-        self._pc = core.op_ksp_get_pc(self._ksp)
+        self._ksp = petsc.op_create_ksp()
+        self._pc = petsc.op_ksp_get_pc(self._ksp)
 
     def __dealloc__(self):
-        core.op_destroy_ksp(self._ksp)
+        petsc.op_destroy_ksp(self._ksp)
 
     def set_parameters(self, parameters):
         ksptype = parameters['linear_solver']
@@ -150,9 +153,9 @@ class ksp_solver:
         dtol    = parameters['divergence_tolerance']
         maxits  = parameters['maximum_iterations']
 
-        core.op_ksp_set_type(self._ksp, ksptype)
-        core.op_pc_set_type(self._pc, pctype)
-        core.op_ksp_set_tolerances(self._ksp, rtol, atol, dtol, maxits)
+        petsc.op_ksp_set_type(self._ksp, ksptype)
+        petsc.op_pc_set_type(self._pc, pctype)
+        petsc.op_ksp_set_tolerances(self._ksp, rtol, atol, dtol, maxits)
 
     def solve(self, A, x, b):
         cdef op_mat cA
@@ -160,11 +163,11 @@ class ksp_solver:
         cA = A._c_handle
         cx = x._c_handle
         cb = b._c_handle
-        core.op_ksp_solve(self._ksp, cA._handle, cx._handle, cb._handle)
+        petsc.op_ksp_solve(self._ksp, cA._handle, cx._handle, cb._handle)
 
     def get_converged_reason(self):
-        return core.op_get_converged_reason(self._ksp)
+        return petsc.op_get_converged_reason(self._ksp)
 
     def get_iteration_number(self):
-        return core.op_ksp_get_iteration_number(self._ksp)
+        return petsc.op_ksp_get_iteration_number(self._ksp)
 ```
