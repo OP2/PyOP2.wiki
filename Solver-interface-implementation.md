@@ -311,6 +311,16 @@ void assemble_mat(op_mat mat)
 }
 ```
 
+The PyOP2 `Mat` object constructs an underlying `core.op_mat` object when its `_c_handle` is accessed:
+
+```python
+    @property
+    def _c_handle(self):
+        if self._lib_handle is None:
+            self._lib_handle = core.op_mat(self)
+        return self._lib_handle
+```
+
 ## Proposed changes
 
 The `op_sparsity` and `op_mat` declarations in `op_lib_core.pyx` need to be replaced with linear algebra backend-specific interfaces that contain code necessary to interact with the library without depending on any code specific to the cpp-matrices branch. As with the solver interface, the correct interface object will need to be instantiated depending on the OP2 configuration.
