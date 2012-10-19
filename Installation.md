@@ -4,13 +4,21 @@
 
 ### Common
 ```
-wajig install cython
-sudo pip install pyyaml
+sudo pip install cython pyyaml
 sudo pip install argparse (python < 2.7)
 ```
 ### CUDA backend:
+You need a version of `pycuda` revision a6c9b40 or newer:
+
+Make sure `nvcc` is in your `$PATH` and `libcuda.so` in your `$LIBRARY_PATH` if in a non-standard location.
 ```
-sudo pip install pycuda
+sudo -E su -
+cd /tmp
+git clone http://git.tiker.net/trees/pycuda.git
+cd pycuda
+git submodule init
+git submodule update
+sudo pip install --updgrade .
 ```
 ### OpenCL backend:
 ```
