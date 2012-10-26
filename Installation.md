@@ -43,9 +43,39 @@ sudo dpkg -i *.deb
 wajig install libhdf5-mpi-dev python-h5py
 ```
 
+### Using the FFC interface
+
+The FFC interface depends on various FEniCS components:
+* UFL > 1.0~2
+* FFC pyop2 branch (https://code.launchpad.net/~mapdes/ffc/pyop2)
+* FIAT (depends on ScientificPython)
+* UFC
+
 ## Building the Cython interface
 
 ```
 export OP2_DIR=/path/to/op2/repo/op2
 python cython-setup.py build_ext --inplace
+```
+
+## Building on CX1
+
+### Install ScientificPython
+
+```
+wget https://sourcesup.renater.fr/frs/download.php/2309/ScientificPython-2.8.tar.gz
+tar xzf ScientificPython-2.8.tar.gz
+cd ScientificPython-2.8
+python setup.py install --prefix=~/local
+```
+
+### Set up your environment
+
+Inside your PyOP2 clone, create a file `cx1.env` with the following content:
+```
+module load cython
+
+export OP2_DIR=/path/to/op2/repo/op2
+export PYTHONPATH=~/local:$PYTHONPATH
+export PYTHONPATH=`pwd`:$PYTHONPATH
 ```
