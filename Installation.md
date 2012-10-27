@@ -27,7 +27,7 @@ sudo pip install pyopencl pycparser ply jinja2 mako
 
 If you want to be able to use `switch`/`case` statements in your kernels, you need to apply this patch to your pycparser: http://code.google.com/p/pycparser/issues/detail?id=79
 
-Installing the Intel OpenCL toolkit:
+Installing the Intel OpenCL toolkit (64bit systems only):
 
 ```
 cd /tmp
@@ -38,6 +38,18 @@ tar xzf intel_sdk_for_ocl_applications_2012_x64.tgz
 fakeroot alien *.rpm
 sudo dpkg -i *.deb
 ```
+
+Installing the AMD OpenCL toolkit
+
+```
+wget http://developer.amd.com/Downloads/AMD-APP-SDK-v2.7-lnx64.tgz
+# on a 32bit system
+# wget http://developer.amd.com/Downloads/AMD-APP-SDK-v2.7-lnx32.tgz
+tar xzf AMD-APP-SDK-v2.7-lnx64.tgz
+# Install to /usr/local instead of /opt
+sed -ie 's:/opt:/usr/local:g'
+```
+
 ### HDF5
 ```
 wajig install libhdf5-mpi-dev python-h5py
