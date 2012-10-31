@@ -26,8 +26,8 @@ git submodule init
 git submodule update
 python configure.py --no-use-shipped-boost
 python setup.py build
-sudo python setup.py install
-cp siteconf.py ~/.aksetup-defaults.py
+python setup.py install
+cp siteconf.py /etc/aksetup-defaults.py
 ```
 
 ### OpenCL backend:
