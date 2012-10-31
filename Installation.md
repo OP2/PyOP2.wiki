@@ -24,7 +24,9 @@ git clone http://git.tiker.net/trees/pycuda.git
 cd pycuda
 git submodule init
 git submodule update
-python configure.py --no-use-shipped-boost
+# libcuda.so is in a non-standard location on Ubuntu systems
+./configure.py --no-use-shipped-boost \
+  --cudadrv-lib-dir='/usr/lib/nvidia-current,${CUDA_ROOT}/lib,${CUDA_ROOT}/lib64'
 python setup.py build
 python setup.py install
 cp siteconf.py /etc/aksetup-defaults.py
