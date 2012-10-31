@@ -8,6 +8,12 @@ sudo pip install cython pyyaml
 sudo pip install argparse (python < 2.7)
 ```
 ### CUDA backend:
+The [cusp library](https://code.google.com/p/cusp-library/) headers need to be in your (CUDA) include path.
+
+```
+sudo pip install codepy
+```
+
 You need a version of `pycuda` revision a6c9b40 or newer:
 
 Make sure `nvcc` is in your `$PATH` and `libcuda.so` in your `$LIBRARY_PATH` if in a non-standard location.
@@ -18,8 +24,12 @@ git clone http://git.tiker.net/trees/pycuda.git
 cd pycuda
 git submodule init
 git submodule update
-sudo pip install --updgrade .
+python configure.py --no-use-shipped-boost
+python setup.py build
+sudo python setup.py install
+cp siteconf.py ~/.aksetup-defaults.py
 ```
+
 ### OpenCL backend:
 ```
 sudo pip install pyopencl pycparser ply jinja2 mako
