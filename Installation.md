@@ -7,6 +7,11 @@
 sudo pip install cython pyyaml
 sudo pip install argparse (python < 2.7)
 ```
+Once the petsc4py branch has been merged also
+```
+sudo pip install petsc==dev
+sudo pip install hg+https://bitbucket.org/fr710/petsc4py#egg=petsc4py
+```
 ### CUDA backend:
 The [cusp library](https://code.google.com/p/cusp-library/) headers need to be in your (CUDA) include path.
 
