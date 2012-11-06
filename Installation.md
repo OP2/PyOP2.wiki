@@ -5,13 +5,15 @@
 ### Common
 ```
 sudo pip install cython pyyaml
-sudo pip install argparse (python < 2.7)
+sudo pip install argparse # python < 2.7 only
 ```
 Once the petsc4py branch has been merged also
 ```
-sudo pip install petsc==dev
+PETSC_CONFIGURE_OPTIONS='--with-fortran-interfaces=1' sudo -E pip install petsc
 sudo pip install hg+https://bitbucket.org/fr710/petsc4py#egg=petsc4py
 ```
+**Note:** When using PyOP2 with Fluidity it's crucial that both are built against the same PETSc!
+
 ### CUDA backend:
 The [cusp library](https://code.google.com/p/cusp-library/) headers need to be in your (CUDA) include path.
 
@@ -23,7 +25,6 @@ You need a version of `pycuda` revision a6c9b40 or newer:
 
 Make sure `nvcc` is in your `$PATH` and `libcuda.so` in your `$LIBRARY_PATH` if in a non-standard location.
 ```
-sudo -E su -
 cd /tmp
 git clone http://git.tiker.net/trees/pycuda.git
 cd pycuda
@@ -33,8 +34,8 @@ git submodule update
 ./configure.py --no-use-shipped-boost \
   --cudadrv-lib-dir='/usr/lib/nvidia-current,${CUDA_ROOT}/lib,${CUDA_ROOT}/lib64'
 python setup.py build
-python setup.py install
-cp siteconf.py /etc/aksetup-defaults.py
+sudo python setup.py install
+sudo cp siteconf.py /etc/aksetup-defaults.py
 ```
 
 ### OpenCL backend:
