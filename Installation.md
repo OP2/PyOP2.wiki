@@ -7,7 +7,7 @@
 sudo pip install cython pyyaml
 sudo pip install argparse # python < 2.7 only
 ```
-Once the petsc4py branch has been merged also
+petsc4py:
 ```
 PETSC_CONFIGURE_OPTIONS='--with-fortran-interfaces=1' sudo -E pip install petsc
 sudo pip install hg+https://bitbucket.org/fr710/petsc4py#egg=petsc4py
