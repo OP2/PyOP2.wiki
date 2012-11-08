@@ -1,10 +1,12 @@
 # Installation
 
+The main testing platform for PyOP2 is Ubuntu 12.04 64-bit with Python 2.7.3. Other UNIX-like systems may or may not work. Microsoft Windows is not supported.
+
 ## Dependencies
 
 ### Common
 ```
-sudo pip install cython pyyaml pytest
+sudo pip install cython decorator pyyaml pytest
 sudo pip install argparse # python < 2.7 only
 ```
 petsc4py:
