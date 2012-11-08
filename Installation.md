@@ -4,7 +4,7 @@
 
 ### Common
 ```
-sudo pip install cython pyyaml
+sudo pip install cython pyyaml pytest
 sudo pip install argparse # python < 2.7 only
 ```
 petsc4py:
