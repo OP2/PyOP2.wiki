@@ -43,7 +43,7 @@ sudo cp siteconf.py /etc/aksetup-defaults.py
 sudo pip install pyopencl pycparser ply jinja2 mako
 ```
 
-If you want to be able to use `switch`/`case` statements in your kernels, you need to apply this patch to your pycparser: http://code.google.com/p/pycparser/issues/detail?id=79
+If you want to be able to use `switch`/`case` statements in your kernels, you need to [apply a patch to your pycparser](http://code.google.com/p/pycparser/issues/detail?id=79).
 
 Installing the Intel OpenCL toolkit (64bit systems only):
 
@@ -57,7 +57,7 @@ fakeroot alien *.rpm
 sudo dpkg -i *.deb
 ```
 
-Installing the AMD OpenCL toolkit
+Installing the AMD OpenCL toolkit (32bit and 64bit systems)
 
 ```
 wget http://developer.amd.com/Downloads/AMD-APP-SDK-v2.7-lnx64.tgz
@@ -77,11 +77,11 @@ wajig install libhdf5-mpi-dev python-h5py
 
 The FFC interface depends on various FEniCS components:
 * UFL > 1.0~2
-* FFC pyop2 branch (https://code.launchpad.net/~mapdes/ffc/pyop2)
+* [FFC pyop2 branch](https://code.launchpad.net/~mapdes/ffc/pyop2)
 * FIAT (depends on ScientificPython)
 * UFC
 
-## Building the Cython interface
+## Building the extension modules (required)
 
 ```
 export OP2_DIR=/path/to/op2/repo/op2
