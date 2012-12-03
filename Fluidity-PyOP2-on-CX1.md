@@ -1,7 +1,7 @@
 To install Fluidity/PyOP2 on CX1 it is necessary to perform the following steps:
 
 1 - Edit your bash.rc file and add the following line
-module load python/2.7.3
+#module load python/2.7.3
 
 (To configure and build fluidity:)
 2 - *before* executing the steps on the acmg website:
@@ -65,12 +65,12 @@ _fun = inline_with_numpy(.....,
 
 8) Finally, to run a fluidity test case, you can modify this template script:
 
-'#' !/bin/bash
+ # !/bin/bash
 
-#PBS -l mem=4gb
-#PBS -l ncpus=1
-#PBS -l ngpus=0
-#PBS -W block=true
+ #PBS -l mem=4gb
+ #PBS -l ncpus=1
+ #PBS -l ngpus=0
+ #PBS -W block=true
 
 PBS_O_WORKDIR=/where/the/fluidity/flml_file/is/located
 PROJECT=project_name
@@ -86,14 +86,14 @@ module load valgrind
 module load libgmp
 module load matplotlib
 
-# Directory with your built Fluidity sourcetree in (edit this to your own path!)
+ # Directory with your built Fluidity sourcetree in (edit this to your own path!)
 export FLUIDITY_DIR=
 
 export PYTHONPATH=${FLUIDITY_DIR}/python:${FLUIDITY_DIR}/lib/python2.7/site-packages:~/ufl:~/ffc:~/PyOP2:~/local/lib64/python2.6/site-packages:~/local/lib/python2.7/site-packages:~/local/lib/python2.6/site-packages:$PYTHONPATH
 
 export OP2_DIR=/path/to/op2/repo/op2
 
-#cp the fluidity executable and project files on tmp
+ #cp the fluidity executable and project files on tmp
 EXECDIR=$TMPDIR/$PROJECT
 
 mkdir $EXECDIR -p
@@ -105,7 +105,7 @@ cd $EXECDIR
 
 ./fluidity $EXECUTABLE
 
-#cp results back in my directory, if any
+ #cp results back in my directory, if any
 cp your_file_containing_results 
                               
  
