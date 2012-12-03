@@ -6,8 +6,7 @@
 module load python/2.7.3
 ```
 
-(To configure and build fluidity:)
-2 - *before* executing the steps on the acmg website:
+2 - Be sure to execute the following steps before compiling fluidity:
 ###
 ```
 module load python/2.7.3
