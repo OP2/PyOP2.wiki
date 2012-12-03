@@ -83,8 +83,11 @@ UFC
 From now on, *for simplicity*, we assume these components are installed on your home directory.
 
 7) (TEMPORARY PATCH) In order to be able to enable just-in-time compilation, we need to instruct icc on where to get the python2.7 library. So, be sure to add the following string
+###
+```
     /apps/python/2.7.3/lib
-to eack instant/numpy call. For example, if your beckend is the sequential one, you will invoke inline_with_numpy in the following way:
+```
+to each instant/numpy call. For example, if your beckend is the sequential one, you will invoke inline_with_numpy in the following way:
 
 ###
 ```
