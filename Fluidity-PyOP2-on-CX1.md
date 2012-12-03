@@ -72,7 +72,9 @@ export PYTHONPATH=~/local:$PYTHONPATH
 export PYTHONPATH=`pwd`:$PYTHONPATH
 ```
 
-6) For using the FFC interface, you need to install the following components
+Execute it and install PyOP2 in the usual way
+
+6) For using the FFC interface, you also need to install the following components
 
 The FFC interface depends on various FEniCS components:
 
