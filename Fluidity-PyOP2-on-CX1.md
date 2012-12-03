@@ -1,4 +1,4 @@
-## To install Fluidity/PyOP2 on CX1:
+### To install Fluidity/PyOP2 on CX1:
 
 1 - Edit your bash.rc file and add the following line
 ###
@@ -17,7 +17,7 @@ export PYTHON_VERSION=2.7
 3 - execute the script provided by the AMCG website at the following link:
 http://amcg.ese.ic.ac.uk/files/fluidity-build-cx1.pbs 
 
-## To use Fluidity on top of PyOP2:
+### To use Fluidity on top of PyOP2:
 We assume you have already checked out PyOP2 in your home directory
 
 ###
