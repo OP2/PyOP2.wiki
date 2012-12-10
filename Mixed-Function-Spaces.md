@@ -10,6 +10,7 @@ Sparsity([[block_11, block_12],
          [[dim_11, dim_12],
           [dim_21, dim_22]],
          "sparsity")
+````
 
 Since we special-cased mixed spaces where all the bases are the same by providing a dimension argument to the sparsity, (e.g. for vector fields), we need to now pass a matrix of dimensions.
 
