@@ -20,6 +20,8 @@ FFC must be suitably modified in order to access the local tensor in the correct
 
 ## Mixed function spaces
 
+**These notes are old. See [Mixed Function Spaces](https://github.com/OP2/PyOP2/wiki/Mixed-Function-Spaces) for some more current notes.**
+
 It is not possible to require the user kernel to assemble a single dense block when there is a mixed function space. Consider the case when pressure and velocity are present, and the local matrix has the form:
 ```
 VV VV PV
