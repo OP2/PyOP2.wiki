@@ -65,3 +65,28 @@ Matrix assembly into a blocked matrix is performed by assembling into an individ
 par_loop(kernel, it_space,
          m[i,j](map_pair, op2.INC))
 ````
+
+# Fluidity interface
+
+Fluidity does not natively support mixed fields. In order to overcome this, we will define a `MixedField` class in `flop.py`. This class will hold a list of its constituent fields, and the `MixedElement` that corresponds to the product of the elements of its constituents. The use of it to define a mixed matrix is given in the following example:
+
+````language=python
+u = state.vector_fields['Velocity']
+h = state.scalar_fields['LayerThickness']
+
+# Dolfin syntax is W=U*H for mixing elements, but this operator
+# is too overloaded in flop.py to do this.
+w = mix(u,h)
+
+v, q = TestFunctions(w)
+u, p = TrialFunctions(w)
+
+a_u = inner(v,u)*dx
+a_h = q*p*dx
+a = a_u + a_h
+L_u = inner(v,w)*dx
+L_h = inner(q,w)*dx
+L = L_u + L_h
+
+solve(a == L, w)
+````
