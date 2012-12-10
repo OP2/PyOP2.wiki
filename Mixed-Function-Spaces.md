@@ -5,6 +5,7 @@
 Sparsities for mixed spaces are declared as a block sparsity, using the following syntax:
 
 ````language=python
+# Weird spacing due to square brackets getting interpreted as Markdown
 Sparsity([ [block_11, block_12],
            [block_21, block_22] ],
          [ [dim_11, dim_12],
