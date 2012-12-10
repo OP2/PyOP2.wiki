@@ -6,11 +6,11 @@ Sparsities for mixed spaces are declared as a block sparsity, using the followin
 
 ````language=python
 # Weird spacing due to square brackets getting interpreted as Markdown
-Sparsity([ [block_11, block_12],
-           [block_21, block_22] ],
-         [ [dim_11, dim_12],
-           [dim_21, dim_22] ],
-         "sparsity")
+sparsity = Sparsity([ [block_11, block_12],
+                      [block_21, block_22] ],
+                      [ [dim_11, dim_12],
+                      [dim_21, dim_22] ],
+                      "sparsity")
 ````
 
 Since we special-cased mixed spaces where all the bases are the same by providing a dimension argument to the sparsity, (e.g. for vector fields), we need to now pass a matrix of dimensions.
@@ -35,7 +35,7 @@ for i in xrange(r):
         assert rmap[i].dataset == rmap[j].dataset
 ````
 
-### Declaration of dimensions
+## Declaration of dimensions
 
 The dimensions of an individual block is a pair of integers specifying the number of elements in the row- and column-directions. For example, the dimensions of a vector-vector block in 2D would be:
 
@@ -47,4 +47,21 @@ and a vector-pressure block would be:
 
 ````language=python
 (2,1)
+````
+
+## Matrix instantiation
+
+A matrix for a block sparsity is instantiated similarly to a matrix for a normal sparsity:
+
+````language=python
+m = Mat(sparsity, valuetype, name)
+````
+
+# Assembly into a matrix block
+
+Matrix assembly into a blocked matrix is performed by assembling into an individual block that is selected by subscripting the matrix, e.g.:
+
+````language=python
+par_loop(kernel, it_space,
+         m[i,j](map_pair, op2.INC))
 ````
