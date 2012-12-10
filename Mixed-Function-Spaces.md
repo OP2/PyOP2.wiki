@@ -15,5 +15,5 @@ for i in xrange(r):
 
 for i in xrange(r):
     for j in xrange(r):
-        rmap[i].dataset == rmap[j].dataset
+        assert rmap[i].dataset == rmap[j].dataset
 ````
