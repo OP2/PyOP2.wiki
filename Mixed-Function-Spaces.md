@@ -1,4 +1,4 @@
-****NOTE: This is, at present, design documentation, not documentation of implemented functionality.
+**NOTE: This is, at present, design documentation, not documentation of implemented functionality.**
 
 # Declaring a Sparsity of a Mixed Space
 
