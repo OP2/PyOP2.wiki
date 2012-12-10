@@ -90,3 +90,7 @@ L = L_u + L_h
 
 solve(a == L, w)
 ````
+
+# Implementation Plan
+
+Answers on a postcard...
