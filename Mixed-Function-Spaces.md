@@ -5,8 +5,8 @@
 Sparsities for mixed spaces are declared as a block sparsity, using the following syntax:
 
 ````language=python
-Sparsity([[block_11, block_12],
-          [block_21, block_22]],
+Sparsity([ [block_11, block_12],
+          [block_21, block_22] ],
          [[dim_11, dim_12],
           [dim_21, dim_22]],
          "sparsity")
