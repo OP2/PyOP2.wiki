@@ -8,5 +8,12 @@ maps = ((rmap[0], cmap[0]), (rmap[1], cmap[1]), ...)
 
 For a valid sparsity, the following must hold:
 
-For all `i`: `rmap[i].iterset == cmap[i].iterset`
-For all `i, j`: rmap[i].dataset == rmap[j].dataset`
+````language=python
+r = len(maps)
+for i in xrange(r):
+    assert rmap[i].iterset == cmap[i].iterset
+
+for i in xrange(r):
+    for j in xrange(r):
+        rmap[i].dataset == rmap[j].dataset
+````
