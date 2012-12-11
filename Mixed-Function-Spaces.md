@@ -76,7 +76,7 @@ h = state.scalar_fields['LayerThickness']
 
 # Dolfin syntax is W=U*H for mixing elements, but this operator
 # is too overloaded in flop.py to do this.
-w = mix(u,h)
+w = MixedField(u,h)
 
 v, q = TestFunctions(w)
 u, p = TrialFunctions(w)
