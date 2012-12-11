@@ -141,3 +141,17 @@ m.createNest(i,i,[m11, m12, m21, m22])
 ````
 
 In order to do this in PyOP2, `build_sparsity_pattern` needs to be called for each individual sub-block with the correct row and column maps for the block, and these can then be passed to `createAIJWithArrays`.
+
+# API Implementation
+
+In `base.py` and `runtime_base.py`, the `Sparsity` classes will need to be modified to hold row and column maps for each block, as well as the dimensions of entries for each block.
+
+In order to implement the subscripting syntax:
+
+````language=python
+mat[i,j](map, access)
+````
+
+the `__getitem__` method of `Mat` will be overridden, to return a `MatBlock` object that provides the same methods as a `Mat` object, but applied to the individual block. The `MatBlock` object will hold a reference to its parent `Mat` object and the index of its block, in order that the data in the parent block can be re-used in the execution of the `MatBlock`'s ,methods. 
+
+It should be an error to call a `Mat` object that has a block structure, since it isn't clear what this would mean at present.
