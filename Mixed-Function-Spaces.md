@@ -95,7 +95,18 @@ solve(a == L, w)
 
 For PETSc: each block of the sparsity will be represented by a  `Mat` object. The compound matrix of all the blocks will be represented by a `MatNest` that contains each of the individual `Mats`. This requires a small extension to petsc4py to allow the creation of a `MatNest` object.
 
-As an example, the block sparsity can be declared as follows:
+As an example, the block matrix with the following sparsity:
+
+```
+ X   X |   X 
+   X   | X
+ X   X |   X
+ ------+----
+   X   | X X
+ X   X | X X
+```
+
+can be declared as follows:
 
 ````language=python
 
@@ -128,3 +139,5 @@ i.createGeneral([0,1])
 m = PETSc.Mat()
 m.createNest(i,i,[m11, m12, m21, m22])
 ````
+
+In order to do this in PyOP2, `build_sparsity_pattern` needs to be called for each individual sub-block with the correct row and column maps for the block, and these can then be passed to `createAIJWithArrays`.
