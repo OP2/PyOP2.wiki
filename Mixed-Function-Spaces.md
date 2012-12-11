@@ -97,14 +97,14 @@ For PETSc: each block of the sparsity will be represented by a  `Mat` object. Th
 
 As an example, the block matrix with the following sparsity:
 
-```
+````
  X   X |   X 
    X   | X
  X   X |   X
  ------+----
    X   | X X
  X   X | X X
-```
+````
 
 can be declared as follows:
 
