@@ -93,4 +93,38 @@ solve(a == L, w)
 
 # Implementation Plan
 
-Answers on a postcard...
+For PETSc: each block of the sparsity will be represented by a  `Mat` object. The compound matrix of all the blocks will be represented by a `MatNest` that contains each of the individual `Mats`. This requires a small extension to petsc4py to allow the creation of a `MatNest` object.
+
+As an example, the block sparsity can be declared as follows:
+
+````language=python
+
+m11 = PETSc.Mat()
+m12 = PETSc.Mat()
+m21 = PETSc.Mat()
+m22 = PETSc.Mat()
+
+rowptr11 = [ 0, 2, 3, 5 ]
+colidx11 = [ 0, 1, 2, 0, 2 ]
+val11    = [0]*5
+rowptr12 = [ 0, 1, 2, 3 ]
+colidx12 = [ 1, 0, 1 ]
+val12    = [0]*3
+rowptr21 = [ 0, 1, 3 ]
+colidx21 = [ 1, 0, 2 ]
+val21    = [0]*3
+rowptr22 = [ 0, 2, 4 ]
+colidx22 = [ 0, 1, 0, 1 ]
+val22    = [0]*4
+
+m11.createAIJWithArrays((3, 3), (rowptr11, colidx11, np.asarray(val11,dtype=PETSc.RealType)))
+m12.createAIJWithArrays((3, 2), (rowptr12, colidx12, np.asarray(val12,dtype=PETSc.RealType)))
+m21.createAIJWithArrays((2, 3), (rowptr21, colidx21, np.asarray(val21,dtype=PETSc.RealType)))
+m22.createAIJWithArrays((2, 2), (rowptr22, colidx22, np.asarray(val22,dtype=PETSc.RealType)))
+
+i = PETSc.IS()
+i.createGeneral([0,1])
+
+m = PETSc.Mat()
+m.createNest(i,i,[m11, m12, m21, m22])
+````
