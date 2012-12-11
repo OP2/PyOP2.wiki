@@ -142,6 +142,8 @@ m.createNest(i,i,[m11, m12, m21, m22])
 
 In order to do this in PyOP2, `build_sparsity_pattern` needs to be called for each individual sub-block with the correct row and column maps for the block, and these can then be passed to `createAIJWithArrays`.
 
+It is possible to assemble into the individual blocks `m11, m12, m21, m22` in the usual way.
+
 # API Implementation
 
 In `base.py` and `runtime_base.py`, the `Sparsity` classes will need to be modified to hold row and column maps for each block, as well as the dimensions of entries for each block.
