@@ -21,5 +21,5 @@ export PATH=/home/<username>/.local/bin:$PATH
 Installing dependencies:
 
 ```
-pip install cython decorator pyyaml pytest codepy pycuda pyopencl ply jinja2 mako --user
+pip install cython decorator pyyaml pytest codepy pyopencl ply jinja2 mako --user
 ```
