@@ -85,7 +85,7 @@ UFC
 
 From now on, *for simplicity*, we assume these components are installed on your home directory.
 
-7) (TEMPORARY PATCH) In order to be able to enable just-in-time compilation, we need to instruct icc on where to get the python2.7 library. So, be sure to add the following string
+7) (TEMPORARY PATCH) In order to enable just-in-time compilation, we need to instruct icc on where to get the python2.7 library. So, be sure to add the following string
 ###
 ```
     /apps/python/2.7.3/lib
@@ -116,7 +116,7 @@ EXECUTABLE=filename.flml
 
 cd $PBS_O_WORKDIR
 
-module load intel-suite/11.1
+module load intel-suite/2013
 module load gmsh
 module load mpi
 module load vtk/5.8.0
