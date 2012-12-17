@@ -21,7 +21,8 @@ python setup.py install --user
 Installing dependencies:
 
 ```
-pip install cython decorator pyyaml pytest codepy ply jinja2 mako numpy instant --user
+pip install cython decorator pyyaml pytest codepy ply jinja2 mako numpy --user
+pip install https://launchpad.net/instant/1.0.x/1.0.0/+download/instant-1.0.0.tar.gz
 ```
 
 ### PyOpenCL
