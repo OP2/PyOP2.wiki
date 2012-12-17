@@ -70,4 +70,6 @@ python setup.py build
 python setup.py install --user
 ```
 
-# 
+# PETSC
+
+As per the usual guidelines, but add `--download-f-blas-lapack=1`
