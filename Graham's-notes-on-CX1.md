@@ -21,7 +21,7 @@ python setup.py install --user
 Installing dependencies:
 
 ```
-pip install cython decorator pyyaml pytest codepy ply jinja2 mako numpy --user
+pip install cython decorator pyyaml pytest codepy ply jinja2 mako numpy instant --user
 ```
 
 ### PyOpenCL
