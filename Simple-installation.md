@@ -10,7 +10,7 @@ sudo apt-get update
 Install OP2-Common:
 
 ```
-sudo apt-get install libop2-dev
+sudo apt-get install libop2-dev libhdf5-mpi-dev python-h5py
 ```
 
 Install Python and Pip:
