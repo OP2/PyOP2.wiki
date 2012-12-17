@@ -78,8 +78,13 @@ Petsc4py as per usual guidelines.
 
 # FEniCS bits and bobs
 
+## Bzip2
+
 **Problem:** Need libbz2 and rebuild Python with bz2 module. Argh.
 
+Get from `http://bzip.org/1.0.6/bzip2-1.0.6.tar.gz` and build.
+
+## FEniCS packages
 ```
 pip install bzr+ssh://bazaar.launchpad.net/~florian-rathgeber/ufc/python-setup#egg=ufc_utils
 ```
