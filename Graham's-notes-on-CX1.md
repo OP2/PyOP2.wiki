@@ -2,7 +2,7 @@ This page is created for notes/potential improvements to the guidelines without 
 
 ### Compiling python
 
-Download and compile 
+Download and compile python 2.7.3, install to home dir.
 
 ### Using pip
 
@@ -18,14 +18,37 @@ python setup.py build
 python setup.py install --user
 ```
 
-You then need to add the folder to your path (MAYBE NOT):
-
-```
-export PATH=/home/<username>/.local/bin:$PATH
-```
-
 Installing dependencies:
 
 ```
 pip install cython decorator pyyaml pytest codepy ply jinja2 mako numpy --user
+```
+
+### PyOpenCL
+
+you need to
+
+```
+module load opencl
+```
+
+Clone the PyOpenCL repo and edit setup.py lines:
+
+```
+        IncludeDir("CL", []),
+        LibraryDir("CL", []),
+```
+
+to
+
+```
+        IncludeDir("CL", ['/apps/opencl/2.0/usr/include']),
+        LibraryDir("CL", ['/apps/opencl/2.0/usr/lib64']),
+```
+
+Then install with 
+
+```
+python setup.py build
+python setup.py install --user
 ```
