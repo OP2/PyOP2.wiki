@@ -59,3 +59,14 @@ Installation as per the README
 
 # PyCUDA
 
+```
+git clone http://git.tiker.net/trees/pycuda.git
+cd pycuda
+git submodule init
+git submodule update
+python configure.py
+python setup.py build
+python setup.py install --user
+```
+
+# 
