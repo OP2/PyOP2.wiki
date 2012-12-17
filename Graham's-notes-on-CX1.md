@@ -73,3 +73,4 @@ python setup.py install --user
 # PETSC
 
 As per the usual guidelines, but add `--download-f-blas-lapack=1`
+Petsc4py as per usual guidelines.
