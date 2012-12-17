@@ -23,6 +23,7 @@ Installing dependencies:
 ```
 pip install cython decorator pyyaml pytest codepy ply jinja2 mako numpy --user
 pip install https://launchpad.net/instant/1.0.x/1.0.0/+download/instant-1.0.0.tar.gz
+pip install hg+https://bitbucket.org/fr710/pycparser#egg=pycparser-2.08
 ```
 
 ### PyOpenCL
