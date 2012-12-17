@@ -75,3 +75,11 @@ python setup.py install --user
 
 As per the usual guidelines, but add `--download-f-blas-lapack=1`
 Petsc4py as per usual guidelines.
+
+# FEniCS bits and bobs
+
+**Problem:** Need libbz2 and rebuild Python with bz2 module. Argh.
+
+```
+pip install bzr+ssh://bazaar.launchpad.net/~florian-rathgeber/ufc/python-setup#egg=ufc_utils
+```
