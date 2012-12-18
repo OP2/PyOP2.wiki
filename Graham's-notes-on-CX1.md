@@ -100,5 +100,6 @@ Get from `http://bzip.org/1.0.6/bzip2-1.0.6.tar.gz` and build.
 
 ```
 pip install bzr+http://bazaar.launchpad.net/~florian-rathgeber/ufc/python-setup#egg=ufc_utils
-https://sourcesup.renater.fr/frs/download.php/2309/ScientificPython-2.8.tar.gz
+pip install https://sourcesup.renater.fr/frs/download.php/2309/ScientificPython-2.8.tar.gz
+pip install bzr+http://bazaar.launchpad.net/~fiat-core/fiat/main#egg=fiat
 ```
