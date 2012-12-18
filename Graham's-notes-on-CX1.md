@@ -4,6 +4,18 @@ This page is created for notes/potential improvements to the guidelines without 
 
 Download and compile python 2.7.3, install to home dir.
 
+Needs bzip2 available:
+
+```
+wget http://bzip.org/1.0.6/bzip2-1.0.6.tar.gz
+tar xpzf bzip2-1.0.6.tar.gz
+cd bzip2-1.0.6
+make
+make -f Makefile_libbz2_so
+```
+
+Make sure the .so and .h files are found by Python configure.
+
 ### Using pip
 
 In order to install pip on CX1, you can use:
@@ -85,6 +97,7 @@ Petsc4py as per usual guidelines.
 Get from `http://bzip.org/1.0.6/bzip2-1.0.6.tar.gz` and build.
 
 ## FEniCS packages
+
 ```
 pip install bzr+ssh://bazaar.launchpad.net/~florian-rathgeber/ufc/python-setup#egg=ufc_utils
 ```
