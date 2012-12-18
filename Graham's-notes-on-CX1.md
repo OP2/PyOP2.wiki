@@ -99,5 +99,5 @@ Get from `http://bzip.org/1.0.6/bzip2-1.0.6.tar.gz` and build.
 ## FEniCS packages
 
 ```
-pip install bzr+ssh://bazaar.launchpad.net/~florian-rathgeber/ufc/python-setup#egg=ufc_utils
+pip install bzr+http://bazaar.launchpad.net/~florian-rathgeber/ufc/python-setup#egg=ufc_utils
 ```
