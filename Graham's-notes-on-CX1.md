@@ -1,5 +1,9 @@
 This page is created for notes/potential improvements to the guidelines without disturbing Fabio's original notes.
 
+### ICC
+
+Need to compile things with icc.
+
 ### Compiling python
 
 Download and compile python 2.7.3, install to home dir.
