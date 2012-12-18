@@ -31,7 +31,7 @@ curl -O https://raw.github.com/pypa/pip/master/contrib/get-pip.py
 python get-pip.py
 cd build/pip
 python setup.py build
-python setup.py install --user
+python setup.py install
 ```
 
 Installing dependencies:
@@ -68,7 +68,7 @@ Then install with
 
 ```
 python setup.py build
-python setup.py install --user
+python setup.py install
 ```
 
 # OP2-Common
@@ -84,7 +84,7 @@ git submodule init
 git submodule update
 python configure.py
 python setup.py build
-python setup.py install --user
+python setup.py install
 ```
 
 # PETSC
