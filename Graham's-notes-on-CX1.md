@@ -107,3 +107,67 @@ pip install bzr+http://bazaar.launchpad.net/~florian-rathgeber/ufc/python-setup#
 pip install https://sourcesup.renater.fr/frs/download.php/2309/ScientificPython-2.8.tar.gz
 pip install bzr+http://bazaar.launchpad.net/~fiat-core/fiat/main#egg=fiat
 ```
+
+# Graham's current environment
+
+```
+
+#!/bin/bash
+
+# Base directory for work
+export BASE=/home/grm08/ics-paper
+
+# CUDA/OpenCL
+module load opencl/amd-2.7
+module load cuda
+
+# CMake
+module load cmake/2.8.9
+
+# ICC and MPI
+module load intel-suite/11.1
+module load mpi
+
+# Don't accidentally use GNU compilers
+function nognu() { echo "NO GNU" 1>&2; false; }
+alias gcc=nognu
+alias g++=nognu
+alias gfortran=nognu
+
+# Executables on installed path
+export INSTALL_PATH=$BASE/install
+export PATH=$INSTALL_PATH/bin:$PATH
+export LD_LIBRARY_PATH=$INSTALL_PATH/lib:$LD_LIBRARY_PATH
+
+# Extra include and lib dirs
+export INCLUDE_PATH=$INSTALL_PATH/include:$INCLUDE_PATH
+export LIBRARY_PATH=$INSTALL_PATH/lib:$LIBRARY_PATH
+export CC=mpicc
+export CXX=mpicxx
+export F90=mpif90
+export F77=mpif77
+export FC=mpifc
+
+# OpenCL include and lib dirs
+export INCLUDE_PATH=/apps/opencl/2.0/usr/include:$INCLUDE_PATH
+export LIBRARY_PATH=/apps/opencl/2.0/usr/lib64:$LIBRARY_PATH
+export LD_LIBRARY_PATH=/apps/opencl/2.0/usr/lib64:$LD_LIBRARY_PATH
+
+# OP2
+export OP2_DIR=$BASE/OP2-Common/op2
+export LD_LIBRARY_PATH=$OP2_DIR/c/lib:$LD_LIBRARY_PATH
+
+# PETSc
+export PETSC_CONFIGURE_OPTIONS="--with-fortran-interfaces=1 --with-c++-support --with-openmp --download-f-blas-lapack=1"
+export PETSC_DIR=/home/grm08/ics-paper/install/lib/python2.7/site-packages/petsc
+
+# PyOP2
+export PYTHONPATH=$BASE/PyOP2:$PYTHONPATH
+
+# FEniCS
+export PYTHONPATH=$BASE/ffc/pyop2:$PYTHONPATH
+export PYTHONPATH=$BASE/ufl/trunk:$PYTHONPATH
+
+# Stupid hack
+export LD_PRELOAD=/apps/intel/cc/11.1.073/lib/intel64/libiomp5.so
+```
