@@ -4,7 +4,9 @@ This page is created for notes/potential improvements to the guidelines without 
 
 Need to compile things with icc.
 
-### Compiling python
+## Python and pip
+
+### Variant 1: Compiling python
 
 Download and compile python 2.7.3, install to home dir.
 
@@ -20,8 +22,6 @@ make -f Makefile_libbz2_so
 
 Make sure the .so and .h files are found by Python configure.
 
-### Using pip
-
 In order to install pip on CX1, you can use:
 
 ```
@@ -33,6 +33,28 @@ cd build/pip
 python setup.py build
 python setup.py install
 ```
+
+### Variant 2: use a virtualenv
+
+Install virtualenv (if you don't have it already):
+```
+git clone git://github.com/pypa/virtualenv.git
+cd virtualenv/
+python setup.py install --user
+```
+Create a virtualenv in your PyOP2 tree:
+```
+python -m virtualenv --distribute .venv
+```
+and activate it:
+```
+. .venv/bin/activate
+```
+You can now use `pip` to install packages in your virtualenv!
+
+To leave the virutalenv you can use `deactivate`.
+
+## Using pip
 
 Installing dependencies:
 
