@@ -1,5 +1,7 @@
 This page is created for notes/potential improvements to the guidelines without disturbing Fabio's original notes.
 
+**These are not guidelines to follow specifically - please don't remove info from this page either.**
+
 ### ICC
 
 Need to compile things with icc.
