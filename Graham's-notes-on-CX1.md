@@ -132,6 +132,10 @@ pip install https://sourcesup.renater.fr/frs/download.php/2309/ScientificPython-
 pip install bzr+http://bazaar.launchpad.net/~fiat-core/fiat/main#egg=fiat
 ```
 
+## Codepy
+
+Codepy does not support the Intel compiler. Use the OP2/codepy fork.
+
 # Graham's current environment
 
 ```
