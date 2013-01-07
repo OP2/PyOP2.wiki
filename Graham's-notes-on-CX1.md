@@ -111,6 +111,12 @@ python setup.py build
 python setup.py install
 ```
 
+You need to build your own libboost_python and libboost_thread with the intel compiler and use them to build pycuda.
+
+# Codepy
+
+Use the codepy from the OP2 repository, with the CX1 branch. Some of the hardcoded boost paths will need editing.
+
 # PETSC
 
 As per the usual guidelines, but add `--download-f-blas-lapack=1`
