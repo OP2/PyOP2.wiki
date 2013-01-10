@@ -74,7 +74,7 @@ git clone http://git.tiker.net/trees/pycuda.git
 cd pycuda
 git submodule init
 git submodule update
-./configure
+./configure.py
 python setup.py build
 python setup.py install
 ```
