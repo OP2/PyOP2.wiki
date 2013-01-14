@@ -13,8 +13,40 @@ module load python/2.7.3
 export PYTHON_VERSION=2.7
 ```
 
-3 - execute the script provided by the AMCG website at the following link:
-http://amcg.ese.ic.ac.uk/files/fluidity-build-cx1.pbs 
+3 - execute the script provided by the AMCG website at the following link, slightly modified as follows:
+```
+#PBS -N comp101binmod
+#PBS -l walltime=1:00:00
+#PBS -l select=1:ncpus=1:mem=1800mb
+
+
+module load intel-suite/11.1
+module load mpi
+module load vtk/5.8.0
+module load netcdf
+module load udunits
+module load parmetis
+module load petsc/3.3-p3-intel-11
+module load zoltan
+module load libscotch
+
+#module load python/2.7.3
+
+export FLUIDITY_DIR=/home/fl1612/fluidity-pyop2
+
+export LIBS="-L${ZOLTAN_HOME}/lib -L${VTK_LIBS} -L${NETCDF_HOME}/lib -L${UDUNITS_HOME}/lib -L${PARMETIS_HOME}/lib -L/usr/X11R6/lib64/ -L${MKL_HOME}/lib/64/ -lmkl_intel_lp64 -lmkl_sequential -lmkl_core"
+export CPPFLAGS="-I${ZOLTAN_HOME}/include -I${VTK_INCLUDE} -I${NETCDF_HOME}/include -I${UDUNITS_HOME}/include -I${PARMETIS_HOME}/include"
+export ZOLTAN_DEPS="-L${ZOLTAN_HOME}/lib -L${LIBSCOTCH_HOME}/lib -lpthread -lptscotch -lpatoh -lptscotcherr -lptscotcherrexit -lscotchmetis -lscotch"
+
+export PYTHONPATH=${FLUIDITY_DIR}/python:$PYTHONPATH
+
+cd ${FLUIDITY_DIR}
+
+export PYTHON_VERSION=2.7
+export LDFLAGS=-L/apps/python/2.7.3/lib
+
+./configure --disable-petsc-fortran-modules --without-adjoint --enable-2d-adaptivity > compile.log 2>&1 && make clean >> compile.log 2>&1 && make >> compile.log 2>&1 && make fltools >> compile.log 2>&1
+```
 
 ### To use Fluidity on top of PyOP2:
 We assume you have already checked out PyOP2 in your home directory
