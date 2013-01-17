@@ -70,6 +70,8 @@ pip install hg+https://bitbucket.org/fr710/pycparser#egg=pycparser-2.08
 
 Used guidelines at: http://software.intel.com/en-us/articles/numpy-scipy-with-mkl/
 
+Used NP 1.6.2 and Scipy 0.9.0. Needed this fix: http://mail.scipy.org/pipermail/scipy-user/2011-July/029908.html
+
 ### PyOpenCL
 
 you need to
