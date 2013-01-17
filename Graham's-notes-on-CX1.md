@@ -149,65 +149,63 @@ Codepy does not support the Intel compiler. Use the OP2/codepy fork.
 # Graham's current environment
 
 ```
-
 #!/bin/bash
 
-# Base directory for work
-export BASE=/home/grm08/ics-paper
-
-# CUDA/OpenCL
-module load opencl/amd-2.7
-module load cuda
-
-# CMake
-module load cmake/2.8.9
-
-# ICC and MPI
+# Modules
 module load intel-suite/11.1
 module load mpi
+module load cmake/2.8.9
+module load swig/2.0.2
+module load gmsh/2.5.0
+module load bzr/2.5.0
+module load cuda/5.0.35
+module load boost/1.52.0
 
-# Don't accidentally use GNU compilers
-function nognu() { echo "NO GNU" 1>&2; false; }
-alias gcc=nognu
-alias g++=nognu
-alias gfortran=nognu
+# Fluidity modules
+module load vtk/5.8.0
+module load netcdf
+module load udunits
+module load parmetis
+module load zoltan
+module load libscotch
 
-# Executables on installed path
-export INSTALL_PATH=$BASE/install
-export PATH=$INSTALL_PATH/bin:$PATH
-export LD_LIBRARY_PATH=$INSTALL_PATH/lib:$LD_LIBRARY_PATH
+# Base dir
+export BASE=/home/grm08/ics-v2
 
-# Extra include and lib dirs
-export INCLUDE_PATH=$INSTALL_PATH/include:$INCLUDE_PATH
-export LIBRARY_PATH=$INSTALL_PATH/lib:$LIBRARY_PATH
-export CC=mpicc
-export CXX=mpicxx
-export F90=mpif90
-export F77=mpif77
-export FC=mpifc
+# In lieu of module load Python/2.7.3
+export PYTHON_HOME=$BASE/env
+export PYTHON_VERSION=2.7.3
+export PATH=$PYTHON_HOME/bin:$PATH
+export LD_LIBRARY_PATH=/apps/python/2.7.3/lib:$LD_LIBRARY_PATH
+export PYTHONPATH=$PYTHON_HOME/lib/python2.7/site-packages:$PYTHONPATH
+export LD_PRELOAD=/usr/lib64/libz.so:/usr/lib64/libxml2.so:$LD_PRELOAD
 
-# OpenCL include and lib dirs
-export INCLUDE_PATH=/apps/opencl/2.0/usr/include:$INCLUDE_PATH
-export LIBRARY_PATH=/apps/opencl/2.0/usr/lib64:$LIBRARY_PATH
-export LD_LIBRARY_PATH=/apps/opencl/2.0/usr/lib64:$LD_LIBRARY_PATH
+# Use virtualenv
+source $BASE/env/bin/activate
+
+# PETSc
+export PETSC_DIR=$BASE/env/lib/python2.7/site-packages/petsc
 
 # OP2
 export OP2_DIR=$BASE/OP2-Common/op2
-export LD_LIBRARY_PATH=$OP2_DIR/c/lib:$LD_LIBRARY_PATH
-
-# PETSc
-export PETSC_CONFIGURE_OPTIONS="--with-fortran-interfaces=1 --with-c++-support --with-openmp --download-f-blas-lapack=1"
-export PETSC_DIR=/home/grm08/ics-paper/install/lib/python2.7/site-packages/petsc
 
 # PyOP2
 export PYTHONPATH=$BASE/PyOP2:$PYTHONPATH
 
-# FEniCS
-export PYTHONPATH=$BASE/ffc/pyop2:$PYTHONPATH
+# UFL
 export PYTHONPATH=$BASE/ufl/trunk:$PYTHONPATH
 
-# Stupid hack
-export LD_PRELOAD=/apps/intel/cc/11.1.073/lib/intel64/libiomp5.so
+# FFC
+export PYTHONPATH=$BASE/ffc/pyop2:$PYTHONPATH
+
+# Instant
+export PYTHONPATH=$BASE/instant/trunk:$PYTHONPATH
+
+# FIAT
+export PYTHONPATH=$BASE/fiat/trunk:$PYTHONPATH
+
+# UFC
+export PYTHONPATH=$BASE/ufc/trunk/src/utils/python:$PYTHONPATH
 ```
 
 ## PBS script to build fluidity
