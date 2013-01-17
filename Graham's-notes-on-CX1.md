@@ -206,6 +206,20 @@ export PYTHONPATH=$BASE/fiat/trunk:$PYTHONPATH
 
 # UFC
 export PYTHONPATH=$BASE/ufc/trunk/src/utils/python:$PYTHONPATH
+
+# BLAS/LAPACK for Scipy
+export BLAS=/apps/intel/cc/11.1.073/mkl/lib/intel64/libblas.so
+export LAPACK=/apps/intel/cc/11.1.073/mkl/lib/intel64/liblapack.so
+
+# Fluidity
+export PYTHONPATH=$BASE/fluidity/python:$PYTHONPATH
+export LD_LIBRARY_PATH=/home/grm08/ics-v2/fluidity/lib:$LD_LIBRARY_PATH
+
+# PyCUDA
+export PYTHONPATH=$BASE/pycuda/build/lib.linux-x86_64-2.7:$PYTHONPATH
+
+# Seems to be required for numpy to work
+export LD_PRELOAD=/apps/intel/cc/11.1.073/lib/intel64/libiomp5.so:$LD_PRELOAD
 ```
 
 ## PBS script to build fluidity
