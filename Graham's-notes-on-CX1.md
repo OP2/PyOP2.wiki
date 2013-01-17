@@ -213,30 +213,15 @@ export LD_PRELOAD=/apps/intel/cc/11.1.073/lib/intel64/libiomp5.so
 ## PBS script to build fluidity
 
 ```
-
-#PBS -N comp111fluidity
+#PBS -N buildfluidity
 #PBS -l walltime=1:00:00
-#PBS -q pqkelly
 #PBS -l select=1:ncpus=1:mem=1800mb
 
-module load intel-suite/11.1
-module load mpi
-module load vtk/5.8.0
-module load netcdf
-module load udunits
-module load parmetis
-module load zoltan
-module load libscotch
-export PETSC_DIR=/home/grm08/ics-paper/install/lib/python2.7/site-packages/petsc
+source /home/grm08/ics-v2/e.sh
 
-export LIBS="-L${ZOLTAN_HOME}/lib -L${VTK_LIBS} -L${NETCDF_HOME}/lib -L${UDUNITS_HOME}/lib -L${PARMETIS_HOME}/lib -L/usr/X11R6/lib64/ -L${MKL_HOME}/lib/64/ -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -liomp5 -openmp -static-intel"
+export LIBS="-L${ZOLTAN_HOME}/lib -L${VTK_LIBS} -L${NETCDF_HOME}/lib -L${UDUNITS_HOME}/lib -L${PARMETIS_HOME}/lib -L/usr/X11R6/lib64/ -L${MKL_HOME}/lib/64/ -lmkl_intel_lp64 -lmkl_sequential -lmkl_core"
 export CPPFLAGS="-I${ZOLTAN_HOME}/include -I${VTK_INCLUDE} -I${NETCDF_HOME}/include -I${UDUNITS_HOME}/include -I${PARMETIS_HOME}/include"
 export ZOLTAN_DEPS="-L${ZOLTAN_HOME}/lib -L${LIBSCOTCH_HOME}/lib -lpthread -lptscotch -lpatoh -lptscotcherr -lptscotcherrexit -lscotchmetis -lscotch"
-
-# Stupid hack
-export LD_PRELOAD=/apps/intel/cc/11.1.073/lib/intel64/libiomp5.so
-
-export BASE=/home/grm08/ics-paper
 
 export FLUIDITY_DIR=${BASE}/fluidity
 export PYTHONPATH=${FLUIDITY_DIR}/python:$PYTHONPATH
