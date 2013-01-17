@@ -245,3 +245,27 @@ cd ${FLUIDITY_DIR}
 
 ./configure --disable-petsc-fortran-modules --enable-2d-adaptivity > compile.log 2>&1 && make clean >> compile.log 2>&1 && make >> compile.log 2>&1 && make fltools >> compile.log 2>&1
 ```
+
+# ~/.aksetup-defaults.py
+
+```
+
+BOOST_INC_DIR = ['/apps/boost/1.52.0/build/boost_1_52_0']
+BOOST_LIB_DIR = ['/apps/boost/1.52.0/build/boost_1_52_0/stage/lib']
+BOOST_COMPILER = 'gcc43'
+USE_SHIPPED_BOOST = False
+BOOST_PYTHON_LIBNAME = ['boost_python']
+BOOST_THREAD_LIBNAME = ['boost_thread']
+CUDA_TRACE = False
+CUDA_ROOT = '/apps/cuda/5.0.35'
+CUDA_ENABLE_GL = False
+CUDA_ENABLE_CURAND = True
+CUDADRV_LIB_DIR = ['${CUDA_ROOT}/lib', '${CUDA_ROOT}/lib64']
+CUDADRV_LIBNAME = ['cuda']
+CUDART_LIB_DIR = ['${CUDA_ROOT}/lib', '${CUDA_ROOT}/lib64']
+CUDART_LIBNAME = ['cudart']
+CURAND_LIB_DIR = ['${CUDA_ROOT}/lib', '${CUDA_ROOT}/lib64']
+CURAND_LIBNAME = ['curand']
+CXXFLAGS = []
+LDFLAGS = [] 
+```
