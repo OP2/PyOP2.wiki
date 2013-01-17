@@ -61,10 +61,14 @@ To leave the virutalenv you can use `deactivate`.
 Installing dependencies:
 
 ```
-pip install cython decorator pyyaml pytest codepy ply jinja2 mako numpy
+pip install cython decorator pyyaml pytest codepy ply jinja2 mako
 pip install https://launchpad.net/instant/1.0.x/1.0.0/+download/instant-1.0.0.tar.gz
 pip install hg+https://bitbucket.org/fr710/pycparser#egg=pycparser-2.08
 ```
+
+### Numpy/Scipy
+
+Used guidelines at: http://software.intel.com/en-us/articles/numpy-scipy-with-mkl/
 
 ### PyOpenCL
 
