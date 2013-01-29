@@ -121,6 +121,12 @@ python setup.py install
 
 Use the codepy from the OP2 repository. Do not use the CX1 branch, this was just for experimentation. Use the master branch.
 
+In order to get it to see CUSP, I added this at line 457 of pyop2/cuda.py:
+
+```
+    nvcc_toolchain.add_library('cusp',['<path to cusp>'],[],[])
+```
+
 # PETSC
 
 As per the usual guidelines, but add `--download-f-blas-lapack=1`
