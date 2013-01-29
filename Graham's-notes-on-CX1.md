@@ -112,16 +112,14 @@ git clone http://git.tiker.net/trees/pycuda.git
 cd pycuda
 git submodule init
 git submodule update
-python configure.py
+python configure.py --no-use-shipped-boost
 python setup.py build
 python setup.py install
 ```
 
-You need to build your own libboost_python and libboost_thread with the intel compiler and use them to build pycuda.
-
 # Codepy
 
-Use the codepy from the OP2 repository, with the CX1 branch. Some of the hardcoded boost paths will need editing.
+Use the codepy from the OP2 repository. Do not use the CX1 branch, this was just for experimentation. Use the master branch.
 
 # PETSC
 
