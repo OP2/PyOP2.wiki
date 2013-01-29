@@ -17,19 +17,21 @@ cd PyOP2
 
 Create a file `.env` with the following content (adjust `OP2_DIR` to your OP2-Common installation location):
 ```
-module load cmake/2.8.7
-module load cuda/4.0.17
+module load cmake/2.8.9
+module load cuda/5.0.35
 module load intel-suite/11.1
-module load git/1.7.10
+module load git/1.8.1
 module load mpi/intel-3.1
 module load python/2.7.3
 module load opencl/intel-2.0
+# load this ONLY if you're not building your own PETSc
+module load petsc/3.3-p3-intel-11
 
 export OP2_DIR=/path/to/OP2-Common/op2
 ```
 and source it with `. .env`.
 
-## Set up your virtualenv and pip
+## Set up your virtualenv and pip (optional)
 
 The easiest way to install PyOP2 dependencies is by setting up a virtualenv, which also make sure these packages don't interfere with your regular Python environment.
 
@@ -53,22 +55,48 @@ To leave the virutalenv, use `deactivate`.
 
 ## Install dependencies
 
+When not using a virtualenv, use `pip install --user`
 ```
-pip install cython decorator pyyaml pytest codepy ply jinja2 mako numpy
-pip install https://launchpad.net/instant/1.0.x/1.0.0/+download/instant-1.0.0.tar.gz
-pip install hg+https://bitbucket.org/fr710/pycparser#egg=pycparser-2.08
+pip install codepy cython decorator instant pyyaml pytest ply jinja2 mako numpy
+pip install hg+https://bitbucket.org/eliben/pycparser#egg=pycparser-2.09.1
 ```
 
 ### PETSC
+If you want OpenMP support, don't use the `petsc/3.3` module. Build PETSc 3.3 with OpenMP support:
 ```
 LD_PRELOAD= CC= CXX= FC= F77= F90= \
   PETSC_CONFIGURE_OPTIONS="--with-fortran-interfaces=1 --with-c++-support --with-openmp --download-f-blas-lapack=1 CC=mpicc CXX=mpicxx FC=mpifc F77=mpif77 F90=mpif90" \
-  pip install hg+https://bitbucket.org/fr710/petsc-3.3-omp
+  pip install hg+https://bitbucket.org/ggorman/petsc-3.3-omp
+```
+You need to build our [petsc4py fork](https://bitbucket.org/fr710/petsc4py):
+```
 pip install hg+https://bitbucket.org/fr710/petsc4py#egg=petsc4py
 ```
 **Note:** Make sure the `bzr/2.5.0` module is **not** loaded when you're building PETSc. Otherwise the PETSc build system will pick up the bzrlib `commands` module instead of the `commands` module from the Python standard library.
 
 ### PyCUDA
+Create a file `~/.aksetup-defaults.py` with the following content:
+```
+BOOST_INC_DIR = ['/apps/boost/1.52.0/build/boost_1_52_0']
+BOOST_LIB_DIR = ['/apps/boost/1.52.0/build/boost_1_52_0/stage/lib']
+BOOST_COMPILER = 'gcc43'
+USE_SHIPPED_BOOST = False
+BOOST_PYTHON_LIBNAME = ['boost_python']
+BOOST_THREAD_LIBNAME = ['boost_thread']
+CUDA_TRACE = False
+CUDA_ROOT = '/apps/cuda/5.0.35'
+CUDA_ENABLE_GL = False
+CUDA_ENABLE_CURAND = True
+CUDADRV_LIB_DIR = ['${CUDA_ROOT}/lib', '${CUDA_ROOT}/lib64']
+CUDADRV_LIBNAME = ['cuda']
+CUDART_LIB_DIR = ['${CUDA_ROOT}/lib', '${CUDA_ROOT}/lib64']
+CUDART_LIBNAME = ['cudart']
+CURAND_LIB_DIR = ['${CUDA_ROOT}/lib', '${CUDA_ROOT}/lib64']
+CURAND_LIBNAME = ['curand']
+CXXFLAGS = []
+LDFLAGS = []
+```
+Install PyCUDA from source:
 ```
 git clone http://git.tiker.net/trees/pycuda.git
 cd pycuda
@@ -78,6 +106,11 @@ git submodule update
 python setup.py build
 python setup.py install
 ```
+The [Cusp library](http://code.google.com/p/cusp-library/) is required for using `op2.solve` with the CUDA backend. You will also need to tell to look for cusp by adding the following after line 457 in `pyop2.cuda.py`:
+```
+nvcc_toolchain.add_library('cusp',['<path to cusp>'],[],[])
+```
+
 ### PyOpenCL
 
 Since the OpenCL headers and library are in a non-standard location, PyOpenCL needs to be configured and installed by hand:
@@ -87,3 +120,13 @@ cd pyopencl
 ./configure.py --cl-inc-dir=${OPENCL_HOME}/usr/include --cl-lib-dir=${OPENCL_HOME}/usr/lib64
 python setup.py install
 ```
+
+## Troubleshooting
+
+`pycuda-2012.1-py2.7-linux-x86_64.egg/pycuda/_driver.so: undefined symbol: cuIpcGetMemHandle`
+
+You get this error when trying import the CUDA backend
+
+## Using tau
+
+tau_exec -T serial,cupti -cupti ./a.out
