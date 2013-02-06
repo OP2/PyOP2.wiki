@@ -75,7 +75,7 @@ pip install hg+https://bitbucket.org/fr710/petsc4py#egg=petsc4py
 **Note:** Make sure the `bzr/2.5.0` module is **not** loaded when you're building PETSc. Otherwise the PETSc build system will pick up the bzrlib `commands` module instead of the `commands` module from the Python standard library.
 
 ### PyCUDA
-Create a file `~/.aksetup-defaults.py` with the following content:
+Create a file `~/.aksetup-defaults.py` or `siteconf.py` with the following content:
 ```
 BOOST_INC_DIR = ['/apps/boost/1.52.0/build/boost_1_52_0']
 BOOST_LIB_DIR = ['/apps/boost/1.52.0/build/boost_1_52_0/stage/lib']
@@ -103,8 +103,7 @@ cd pycuda
 git submodule init
 git submodule update
 ./configure.py
-python setup.py build
-python setup.py install
+LIBRARY_PATH=${PYTHON_HOME}/lib python setup.py install
 ```
 The [Cusp library](http://code.google.com/p/cusp-library/) is required for using `op2.solve` with the CUDA backend. You will also need to tell to look for cusp by adding the following after line 457 in `pyop2.cuda.py`:
 ```
@@ -117,8 +116,22 @@ Since the OpenCL headers and library are in a non-standard location, PyOpenCL ne
 ```
 git clone http://git.tiker.net/trees/pyopencl.git
 cd pyopencl
+git submodule init
+git submodule update
 ./configure.py --cl-inc-dir=${OPENCL_HOME}/usr/include --cl-lib-dir=${OPENCL_HOME}/usr/lib64
-python setup.py install
+LIBRARY_PATH=${PYTHON_HOME}/lib python setup.py install
+```
+
+## FFC Interface
+
+Install FFC and all dependencies via pip:
+```
+pip install \
+  bzr+http://bazaar.launchpad.net/~mapdes/ffc/pyop2#egg=ffc \
+  bzr+http://bazaar.launchpad.net/~florian-rathgeber/ufc/python-setup#egg=ufc_utils \
+  bzr+http://bazaar.launchpad.net/~ufl-core/ufl/main#egg=ufl \
+  bzr+http://bazaar.launchpad.net/~fiat-core/fiat/main#egg=fiat \
+  https://sourcesup.renater.fr/frs/download.php/2309/ScientificPython-2.8.tar.gz
 ```
 
 ## Troubleshooting
