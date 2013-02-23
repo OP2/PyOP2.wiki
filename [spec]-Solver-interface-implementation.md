@@ -1,3 +1,5 @@
+**Note: this blueprint is out of date, the Solver interface has since been implemented using petsc4py**
+
 As discussed in Issue #68 we should provide an interface to solvers that meets the
 following constraints:
 
