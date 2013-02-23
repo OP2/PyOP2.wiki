@@ -5,7 +5,7 @@ This is an attempt to standardise a backend API for PyOP2. The design objectives
 
 Currently, this structure follows the OpenCL backend more closely than the sequential backend, since I think the OpenCL backend is closer to allowing for the clean separation required.
 
-This proposal is based on the PyOP2 API which is documented at http://op2.github.com/PyOP2/. The user documentation section is particularly relevant as it documents the public API of the library.
+This proposal is based on the [PyOP2 API](http://op2.github.com/PyOP2/). The user documentation section is particularly relevant as it documents the public API of the library.
 
 ## ParLoop
 
@@ -23,7 +23,7 @@ generate(self)
 
 Perform code generation using the kernel, iteration space and argument list. The generated code is returned as a string. Any caching of generated code is handled inside this method, so it is an internal implementation detail whether generation occurs in any given case or a cached version is returned.
 
-* *Do we want an options dictionary to pass generation options in at this layer?*
+*Do we want an options dictionary to pass generation options in at this layer?*
 
 ~~~~{.python}
 compute(self)
