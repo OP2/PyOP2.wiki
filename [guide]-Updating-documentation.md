@@ -1,3 +1,5 @@
+**Note: These instructions are out of date. Run `make update_docs` instead**
+
 The sphinx-generated documentation is published to http://op2.github.com/PyOP2/ this currently requires manual intervention.
 
 Documentation is published using the `gh-pages` branch mechanism.  To make this a bit easier to use, we use a git submodule to store the branch.
