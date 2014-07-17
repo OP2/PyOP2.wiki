@@ -2,11 +2,11 @@
 
 ## Profiling PyOP2 programs
 
-Profiling a PyOP2 program is as simple as profiling any other Python code. Let's use the advection-diffusion demo in the PyOP2 `demo` folder:
+Profiling a PyOP2 program is as simple as profiling any other Python code. Let's use the jacobi demo in the PyOP2 `demo` folder:
 ```
-python -m cProfile -o adv_diff.dat adv_diff.py -m meshes/large
+python -m cProfile -o jacobi.dat jacobi.py
 ```
-This will run the entire program under [cProfile](python -m cProfile -o adv_diff.dat adv_diff.py -m meshes/large) and write the profiling data to `adv_diff.dat`. Omitting `-o` will print a summary to stdout, which is not very helpful in most cases.
+This will run the entire program under [cProfile](https://docs.python.org/2/library/profile.html#cProfile) and write the profiling data to `jacobi.dat`. Omitting `-o` will print a summary to stdout, which is not very helpful in most cases.
 
 ## Creating a graph
 
@@ -14,20 +14,9 @@ Luckily there's a much better way of representing the profiling data using the e
 
 Use as follows to create a PDF:
 ```
-gprof2dot -f pstats -n 1 adv_diff.dat | dot -Tpdf -o adv_diff.pdf
+gprof2dot -f pstats -n 1 jacobi.dat | dot -Tpdf -o jacobi.pdf
 ```
 `-f pstats` tells `gprof2dot` that it's dealing with Python cProfile data (and not actual *gprof* data) and `-n 1` ignores everything that makes up less than 1% of the total runtime - most likely you're not interested in that (the default is 0.5).
-
-## Profiling PyOP2 from inside Fluidity
-
-That's slightly more tricky, but not very much. Since you have no (easy) control over how Fluidity invokes the Python interpreter you need to resort to another way of using cProfile. Wrap your code inside the UFL Python input box in diamond as follows:
-```python
-import cProfile
-cProfile.run("""
-<code>
-""", 'adv_diff.'+str(time)+'.part')
-```
-Note the use of `time` as part of the file name, which is necessary to get an output file per time step instead of getting it overwritten each time step.
 
 ## Consolidating profiles from different time steps
 
@@ -47,4 +36,22 @@ s = Stats(files[0])
 for f in files[1:]: s.add(f)
 s.dump_stats(sys.argv[2])
 ```
-Use it as `python concat.py 'adv_diff.*.part' adv_diff.dat` and then call `gprof2dot` as before.
+Use it as `python concat.py '<basename>.*.part' <basename>.dat` and then call `gprof2dot` as before.
+
+## Using PyOP2's internal timers
+
+PyOP2 automatically times the execution of certain regions:
+* sparsity building
+* Plan construction
+* parallel loop kernel execution
+* PETSc Krylov solver
+
+To output those timings, call `profiling.summary()` in your PyOP2 programme or run with the environment variable `PYOP2_PRINT_SUMMARY` set to 1.
+
+To add additional timers to your own code, you can use the `timed_region` and `timed_function` helpers from `pyop2.profiling`.
+
+There are a few caveats:
+
+1. PyOP2 delays computation, which means timing a parallel loop call will *not* time the execution, since the evaluation only happens when the result is requested. To disable lazy evaluation of parallel loops, set the environment variable `PYOP2_LAZY` to 0.
+
+2. Kernel execution with CUDA and OpenCL is asynchronous (though OpenCL kernels are currently launched synchronously), which means the time recorded for kernel execution is only the time for the kernel launch.
