@@ -55,3 +55,13 @@ There are a few caveats:
 1. PyOP2 delays computation, which means timing a parallel loop call will *not* time the execution, since the evaluation only happens when the result is requested. To disable lazy evaluation of parallel loops, set the environment variable `PYOP2_LAZY` to 0.
 
 2. Kernel execution with CUDA and OpenCL is asynchronous (though OpenCL kernels are currently launched synchronously), which means the time recorded for kernel execution is only the time for the kernel launch.
+
+## Line-by-line profiling
+
+To get a line-by-line profile of a given function, install Robert Kern's [line profiler](https://pythonhosted.org/line_profiler/) and:
+
+1. Decorate the function to profile with `@profile`
+2. Run your script with `kernprof.py -l <script.py>`
+3. Generate an annotated source file with `python -m line_profiler <script.py.lprof>`
+
+Note that `kernprof.py` injects the `@profile` decorator into the Python builtins namespace. To run your script regularly you need to remove the decorators again.
