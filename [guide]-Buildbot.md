@@ -32,3 +32,13 @@ The side effect is that we detect whenever a change in one of these dependencies
 * The *master* builders should ALWAYS BE GREEN - TESTS SHOULD ALWAYS PASS.
 * If a *master* builder is not green, the person who made the change that turned it from green to red should fix it.
 * Pull requests should only be merged if the revision of the branch to be merged has passed
+
+## Build slaves
+
+The build slave running all the MAPDES build queues is `buildbot-1.ese.ic.ac.uk`.
+
+### Updating PETSc
+1. If you haven't yet, clone [petsc](https://bitbucket.org/petsc/petsc) and [petsc4py](https://bitbucket.org/petsc/petsc4py).
+2. Load the PETSc module: `module load petsc-gcc4/plex`
+3. From within the `petsc` directory, run `build_petsc`
+4. From within the `petsc4py` directory, run `build_petsc4py`
