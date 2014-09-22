@@ -1,0 +1,34 @@
+[MAPDES Buildbot status page](http://buildbot-ocean.ese.ic.ac.uk:8080/waterfall?category=mapdes)
+
+## Buildbot queues
+
+### PyOP2
+We have four main PyOP2 Buildbot queues: pyop2-master and pyop2-testing.
+
+* [pyop2-master](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/pyop2-master) builds the *master* branch nightly and on every merge.
+* [pyop2-testing](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/pyop2-testing) is built on every push to any branch but *master* and *gh-pages*. Can also be scheduled manually: enter the name of your branch in "Branch to build", and press "Force Build".
+* [pyop2-tox](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/pyop2-tox) builds with different Python interpreters using [tox](http://tox.testrun.org) on every push to any branch. Can also be scheduled manually: enter the name of your branch in "Branch to build", and press "Force Build".
+* [pyop2-vagrant](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/pyop2-vagrant) builds in a VM using [vagrant](http://vagrantup.com)  on every push to any branch. Can also be scheduled manually: enter the name of your branch in "Branch to build", and press "Force Build".
+
+### Firedrake
+We have two main Firedrake Buildbot queues: firedrake-master and firedrake-testing.
+
+* [firedrake-master](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/firedrake-master) builds the *master* branch nightly and on every merge.
+* [firedrake-testing](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/firedrake-testing) is built on every push to any branch but *master* and *gh-pages*. Can also be scheduled manually: enter the name of your branch in "Branch to build", and press "Force Build".
+
+### FFC, UFL, FIAT
+There are further queues for nightly builds of the FEniCS components we depend on:
+
+* [ffc](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/ffc) builds the *master* branch of the [MAPDES FFC fork](https://bitbucket.org/mapdes/ffc) nightly and on every merge.
+* [ffc-testing](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/ffc-testing) builds any branch but *master* of the [MAPDES FFC fork](https://bitbucket.org/mapdes/ffc) on every push.
+* [fiat](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/fiat) builds the *master* branch of the [MAPDES FIAT fork](https://bitbucket.org/mapdes/fiat) nightly and on every merge.
+* [fiat-testing](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/fiat-testing) builds any branch but *master* of the [MAPDES FIAT fork](https://bitbucket.org/mapdes/fiat) on every push.
+* [ufl](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/ufl) builds the *master* branch of the [MAPDES UFL fork](https://bitbucket.org/mapdes/ufl) nightly and on every merge.
+* [ufl-testing](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/ufl-testing) builds any branch but *master* of the [MAPDES UFL fork](https://bitbucket.org/mapdes/ufl) on every push.
+The side effect is that we detect whenever a change in one of these dependencies breaks our master branch.
+
+## Rules to strive for
+
+* The *master* builders should ALWAYS BE GREEN - TESTS SHOULD ALWAYS PASS.
+* If a *master* builder is not green, the person who made the change that turned it from green to red should fix it.
+* Pull requests should only be merged if the revision of the branch to be merged has passed
