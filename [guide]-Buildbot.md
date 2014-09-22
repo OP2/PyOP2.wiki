@@ -42,3 +42,17 @@ The build slave running all the MAPDES build queues is `buildbot-1.ese.ic.ac.uk`
 2. Load the PETSc module: `module load petsc-gcc4/plex`
 3. From within the `petsc` directory, run `build_petsc`
 4. From within the `petsc4py` directory, run `build_petsc4py`
+
+### Using the build environment interactively
+For each builder, there is an environment module loading the build environment to be used interactively:
+* ffc/master
+* ffc/testing
+* fiat/master
+* fiat/testing
+* firedrake-fluids
+* firedrake/master
+* firedrake/testing
+* pyop2/master
+* pyop2/testing
+* ufl/master
+* ufl/testing
