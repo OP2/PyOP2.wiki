@@ -3,7 +3,7 @@
 ## Buildbot queues
 
 ### PyOP2
-We have four main PyOP2 Buildbot queues: pyop2-master and pyop2-testing.
+We have four main PyOP2 Buildbot queues: **pyop2-master** and **pyop2-testing**.
 
 * [pyop2-master](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/pyop2-master) builds the *master* branch nightly and on every merge.
 * [pyop2-testing](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/pyop2-testing) is built on every push to any branch but *master* and *gh-pages*. Can also be scheduled manually: enter the name of your branch in "Branch to build", and press "Force Build".
@@ -11,10 +11,13 @@ We have four main PyOP2 Buildbot queues: pyop2-master and pyop2-testing.
 * [pyop2-vagrant](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/pyop2-vagrant) builds in a VM using [vagrant](http://vagrantup.com)  on every push to any branch. Can also be scheduled manually: enter the name of your branch in "Branch to build", and press "Force Build".
 
 ### Firedrake
-We have two main Firedrake Buildbot queues: firedrake-master and firedrake-testing.
+We have two main Firedrake Buildbot queues: **firedrake-master** and **firedrake-testing**.
 
 * [firedrake-master](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/firedrake-master) builds the *master* branch nightly and on every merge.
 * [firedrake-testing](http://buildbot-ocean.ese.ic.ac.uk:8080/builders/firedrake-testing) is built on every push to any branch but *master* and *gh-pages*. Can also be scheduled manually: enter the name of your branch in "Branch to build", and press "Force Build".
+
+### COFFEE
+We have one COFFEE Buildbot queue: **coffee**
 
 ### FFC, UFL, FIAT
 There are further queues for nightly builds of the FEniCS components we depend on:
@@ -56,3 +59,9 @@ For each builder, there is an environment module loading the build environment t
 * pyop2/testing
 * ufl/master
 * ufl/testing
+
+## Rebooting buildbot-1
+
+1. Start the buildslave: become `buildbot`, `cd` to `/var/lib/buildbot/slaves/mapdes_dev` and run `buildslave start`
+2. Make sure VirtualBox is running: as a user with `sudo`, run `sudo service vboxdrv setup`
+3. Make sure the Nvidia driver is set up properly: run `nvidia-smi`
