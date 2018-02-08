@@ -1,0 +1,47 @@
+### Preliminary cross-element vectorization results
+
+**Assembling action of Helmholtz**
+
+Hardware: Haswell i7-4790
+~~~GCC 7.2 (-std=c99 -march=native -O3 -ffast-math -mavx2)~~~
+ICC 18.0.1 (-std=c99 -march=native -O3 -ffast-math -march=core-avx2), gcc seems reluctant to vectorize the element (inner most) loop.
+Single core STREAM triad bandwidth: 10.4 GB / s
+Single core peak performance (double): 57.6 GFlops / s
+_=3.6 GHz x 4 (avx2) x 2 (fma) x 2 (issue)_
+
+We plot % of peak flops achieved against polynomial degree P, on different meshes.
+
+Some notes for the data:
+- old: current version
+- new: kernel operating on group of 4 elements
+- flop: number of flops per element, from loopy (verified with COFFEE)
+- mem: number of memory operations of doubles per element, from loopy
+- byte: sum of sizes of all args in PyOP2 (data + maps)
+- bandwidth / peak (lower bound) computed as bytes / time
+This assume we only need to load data from RAM once, all subsequent accesses are cache hits (i.e. perfect sharing between elements).
+- bandwidth / peak (upper bound) computed as mem x 8 x cells / time. 
+This assumes all accesses are cache misses. Note that the local arrays are accesses multiple times in the kernel, most of them should be in registers or cache (probably should just count the ops in the wrapper).
+
+[link](https://docs.google.com/spreadsheets/d/1psUQ22wFbNpwkOEHkSj2uFL_RWS18NU-RfSK0NlcA-k/edit?usp=sharing) to raw data
+
+[link](https://gist.github.com/tj-sun/a0c4231d6276f15004e9e21a73346e15) to example code generated (on quads)
+
+**hexahedral**
+![helmholtz_hex](https://user-images.githubusercontent.com/9328006/35990602-727d334e-0cfc-11e8-84a4-9a0a8ef46823.png)
+
+![hex_data](https://user-images.githubusercontent.com/9328006/35990423-dab73960-0cfb-11e8-8cf9-b5a915d65b65.png)
+
+
+**quadrilateral**
+![helmholtz_quad](https://user-images.githubusercontent.com/9328006/35992982-d6230908-0d03-11e8-9aab-3a2ea61e7a5d.png)
+
+![quad_data_1](https://user-images.githubusercontent.com/9328006/35992999-e11977d4-0d03-11e8-86f4-f78e4b1bb2f1.png)
+![quad_data_2](https://user-images.githubusercontent.com/9328006/35993003-e54d5d52-0d03-11e8-829d-9595bbde8d3b.png)
+
+
+Yet to investigate:
+- Explain why achieved flops are low. 
+- Better measures for flops achieved / peak flops, taking into account of fma and balance of instruction types, and also avx frequency adjustment. [reference](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/performance-xeon-e5-v3-advanced-vector-extensions-paper.pdf)
+- Verify vectorization (already verified in compiler report, need to look at assembly code to make sure)
+- How come low order on quads are so much worse? (register pressure maybe?)
+- avx512 (skylake)
