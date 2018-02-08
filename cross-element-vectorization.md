@@ -4,10 +4,12 @@
 
 Hardware: Haswell i7-4790
 ~~~GCC 7.2 (-std=c99 -march=native -O3 -ffast-math -mavx2)~~~
+
 ICC 18.0.1 (-std=c99 -march=native -O3 -ffast-math -march=core-avx2), gcc seems reluctant to vectorize the element (inner most) loop.
+
 Single core STREAM triad bandwidth: 10.4 GB / s
-Single core peak performance (double): 57.6 GFlops / s
-_=3.6 GHz x 4 (avx2) x 2 (fma) x 2 (issue)_
+
+Single core peak performance (double): 57.6 GFlops / s _(=3.6 GHz x 4 (avx2) x 2 (fma) x 2 (issue))_
 
 We plot % of peak flops achieved against polynomial degree P, on different meshes.
 
