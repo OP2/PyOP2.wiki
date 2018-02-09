@@ -31,17 +31,12 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 [link](https://gist.github.com/tj-sun/a0c4231d6276f15004e9e21a73346e15) to example code generated (on quads)
 
 **hexahedral**
-![helmholtz_hex](https://user-images.githubusercontent.com/9328006/35990602-727d334e-0cfc-11e8-84a4-9a0a8ef46823.png)
 
-![hex_data](https://user-images.githubusercontent.com/9328006/35990423-dab73960-0cfb-11e8-8cf9-b5a915d65b65.png)
-
+![helmholtz_hex](https://github.com/tj-sun/image/blob/master/helmholtz_hex.png)
 
 **quadrilateral**
-![helmholtz_quad](https://user-images.githubusercontent.com/9328006/35992982-d6230908-0d03-11e8-9aab-3a2ea61e7a5d.png)
 
-![quad_data_1](https://user-images.githubusercontent.com/9328006/35992999-e11977d4-0d03-11e8-86f4-f78e4b1bb2f1.png)
-![quad_data_2](https://user-images.githubusercontent.com/9328006/35993003-e54d5d52-0d03-11e8-829d-9595bbde8d3b.png)
-
+![helmholtz_quad](https://github.com/tj-sun/image/blob/master/helmholtz_quad.png)
 
 Yet to investigate:
 - Explain why achieved flops are low. 
