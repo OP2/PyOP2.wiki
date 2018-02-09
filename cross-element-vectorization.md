@@ -49,8 +49,9 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 ![helmholtz_quad](https://github.com/tj-sun/image/blob/master/helmholtz_quad_8.png?)
 
 Yet to investigate:
-- Explain why achieved flops are low. 
+- Explain why achieved flops are low.
 - Better measures for flops achieved / peak flops, taking into account of fma and balance of instruction types, and also avx frequency adjustment. [reference](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/performance-xeon-e5-v3-advanced-vector-extensions-paper.pdf)
-- Verify vectorization (already verified in compiler report, need to look at assembly code to make sure)
+- See what frequency I'm running at when running avx2 instructions, maybe also run benchmark to double check peak flops.
+- Why batch size of 8 is better than 4, what batch size is optimal?
 - How come low order on quads are so much worse? (register pressure maybe?)
 - avx512 (skylake)
