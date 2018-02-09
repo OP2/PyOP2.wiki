@@ -46,6 +46,8 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 
 ![quad_data](https://github.com/tj-sun/image/blob/master/quad_data.png?)
 
+![helmholtz_quad](https://github.com/tj-sun/image/blob/master/helmholtz_quad_8.png?)
+
 Yet to investigate:
 - Explain why achieved flops are low. 
 - Better measures for flops achieved / peak flops, taking into account of fma and balance of instruction types, and also avx frequency adjustment. [reference](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/performance-xeon-e5-v3-advanced-vector-extensions-paper.pdf)
