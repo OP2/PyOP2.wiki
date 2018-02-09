@@ -2,19 +2,21 @@
 
 **Assembling action of Helmholtz**
 
-Hardware: Haswell i7-4790
-~~~GCC 7.2 (-std=c99 -march=native -O3 -ffast-math -mavx2)~~~
+* Hardware: Haswell i7-4790
+* GCC 7.2 (-std=c99 -march=native -O3 -ffast-math -mavx2 -fopenmp)
 
-ICC 18.0.1 (-std=c99 -march=native -O3 -ffast-math -march=core-avx2), gcc seems reluctant to vectorize the element (inner most) loop.
+   Need to decorate element (inner most) loop with `#pragma omp simd`, otherwise GCC tries to vectorize the middle loop for some reason. This gives competitive results vs ICC.
 
-Single core STREAM triad bandwidth: 10.4 GB / s
+* Single core STREAM triad bandwidth: 10.4 GB / s
 
-Single core peak performance (double): 57.6 GFlops / s _(=3.6 GHz x 4 (avx2) x 2 (fma) x 2 (issue))_
+* Single core peak performance (double): 57.6 GFlops / s _(=3.6 GHz x 4 (avx2) x 2 (fma) x 2 (issue))_
+
+   Note that avx2 instructions run at lower frequency. [reference](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/performance-xeon-e5-v3-advanced-vector-extensions-paper.pdf)
 
 We plot % of peak flops achieved against polynomial degree P, on different meshes.
 
 Some notes for the data:
-- old: current version
+- old: current version (similar to master branch, but generated through loopy)
 - new: kernel operating on group of 4 elements
 - flop: number of flops per element, from loopy (verified with COFFEE)
 - mem: number of memory operations of doubles per element, from loopy
@@ -22,7 +24,7 @@ Some notes for the data:
 - bandwidth / peak (lower bound) computed as bytes / time
 This assume we only need to load data from RAM once, all subsequent accesses are cache hits (i.e. perfect sharing between elements).
 - bandwidth / peak (upper bound) computed as mem x 8 x cells / time. 
-This assumes all accesses are cache misses. Note that the local arrays are accesses multiple times in the kernel, most of them should be in registers or cache (probably should just count the ops in the wrapper).
+This assumes all accesses are cache misses. Note that the local arrays are accesses multiple times in the kernel, most of them should be in registers or cache, thus this number is likely to be too high (>>100%).
 
 [link](https://docs.google.com/spreadsheets/d/1psUQ22wFbNpwkOEHkSj2uFL_RWS18NU-RfSK0NlcA-k/edit?usp=sharing) to raw data
 
