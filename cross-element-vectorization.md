@@ -34,9 +34,13 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 
 ![helmholtz_hex](https://github.com/tj-sun/image/blob/master/helmholtz_hex.png)
 
+![hex_data](https://github.com/tj-sun/image/blob/master/hex_data.png)
+
 **quadrilateral**
 
 ![helmholtz_quad](https://github.com/tj-sun/image/blob/master/helmholtz_quad.png)
+
+![quad_data](https://github.com/tj-sun/image/blob/master/quad_data.png)
 
 Yet to investigate:
 - Explain why achieved flops are low. 
