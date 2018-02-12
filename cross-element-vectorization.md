@@ -3,9 +3,10 @@
 **Assembling action of Helmholtz**
 
 * Hardware: Haswell i7-4790
-* GCC 7.2 (-std=c99 -march=native -O3 -ffast-math -mavx2 -fopenmp)
+* GCC 7.2 -std=c99 -march=native -O3 -ffast-math -mavx2 -fopenmp
+* ICC 18.0 -std=c99 -march=core-avx2 -O3 -ffast-math -mavx2 -fopenmp
 
-   Need to decorate element (inner most) loop with `#pragma omp simd`, otherwise GCC tries to vectorize the middle loop for some reason. This gives competitive results vs ICC.
+   Need to decorate element (inner most) loop with `#pragma omp simd`, otherwise GCC (and ICC as well, though slightly better) tries unroll the element loop and vectorize the outer loop.
 
 * Single core STREAM triad bandwidth: 10.4 GB / s
 
@@ -32,13 +33,15 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 
 [link](https://gist.github.com/tj-sun/a0c4231d6276f15004e9e21a73346e15) to example code generated (on quads)
 
-**hexahedral**
+**hexahedral, gcc and icc**
 
 ![helmholtz_hex](https://github.com/tj-sun/image/blob/master/helmholtz_hex.png?)
 
 ![helmholtz_hex_speedup](https://github.com/tj-sun/image/blob/master/helmholtz_hex_speedup.png?)
 
-![hex_data](https://github.com/tj-sun/image/blob/master/hex_data.png?)
+![helmholtz_hex_icc](https://github.com/tj-sun/image/blob/master/helmholtz_hex_icc.png?)
+
+![helmholtz_hex_speedup_icc](https://github.com/tj-sun/image/blob/master/helmholtz_hex_speedup_icc.png?)
 
 **quadrilateral, gcc and icc**
 
