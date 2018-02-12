@@ -53,6 +53,8 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 
 ![helmholtz_quad_speedup_icc](https://github.com/tj-sun/image/blob/master/helmholtz_quad_speedup_icc.png?)
 
+![helmholtz_quad_8](https://github.com/tj-sun/image/blob/master/helmholtz_quad_8.png?)
+
 **with and without `# pragma omp simd` for the element loop, icc**
 ![helmholtz_quad_icc_omp](https://github.com/tj-sun/image/blob/master/helmholtz_quad_icc_omp.png?)
 
