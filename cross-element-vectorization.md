@@ -9,7 +9,9 @@
 
 * Single core STREAM triad bandwidth: 10.4 GB / s
 
-* Single core peak performance (double): 57.6 GFlops / s _(=3.6 GHz x 4 (avx2) x 2 (fma) x 2 (issue))_
+* Single core peak performance (package): 57.6 GFlops _(=3.6 GHz x 4 (avx2) x 2 (fma) x 2 (issue))_
+* Single core peak performance (LINPACK): 51.0 GFlops
+
 
    Note that avx2 instructions run at lower frequency. [reference](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/performance-xeon-e5-v3-advanced-vector-extensions-paper.pdf)
 
