@@ -62,6 +62,9 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 
 ![helmholtz_quad_master](https://github.com/tj-sun/image/blob/master/helmholtz_quad_master.png?)
 
+Observations:
+- For P3 on quads (current code), GCC managed to vectorize the outer loop (over quadratures, which is trip count 4), thus much better performance than ICC, but comparable to ICC with cross-element.
+- 
 
 Yet to investigate:
 - Explain why achieved flops are low.
