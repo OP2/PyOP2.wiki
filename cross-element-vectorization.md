@@ -37,9 +37,9 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 
 ![helmholtz_hex](https://github.com/tj-sun/image/blob/master/helmholtz_hex.png?)
 
-![helmholtz_hex_speedup](https://github.com/tj-sun/image/blob/master/helmholtz_hex_speedup.png?)
-
 ![helmholtz_hex_icc](https://github.com/tj-sun/image/blob/master/helmholtz_hex_icc.png?)
+
+![helmholtz_hex_speedup](https://github.com/tj-sun/image/blob/master/helmholtz_hex_speedup.png?)
 
 ![helmholtz_hex_speedup_icc](https://github.com/tj-sun/image/blob/master/helmholtz_hex_speedup_icc.png?)
 
