@@ -56,7 +56,7 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 **with and without `# pragma omp simd` for the element loop, icc**
 ![helmholtz_quad_icc_omp](https://github.com/tj-sun/image/blob/master/helmholtz_quad_icc_omp.png?)
 
-**compare `current` with master branch (i.e. codegen via coffee) **
+**compare `current` with master branch (i.e. codegen via coffee)**
 
 ![helmholtz_hex_master](https://github.com/tj-sun/image/blob/master/helmholtz_hex_master.png?)
 
