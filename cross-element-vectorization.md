@@ -64,7 +64,7 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 
 Observations:
 - For P3 on quads (current code), GCC managed to vectorize the outer loop (over quadratures, which is trip count 4), thus much better performance than ICC, but comparable to ICC with cross-element.
-- 
+- Compiled without openmp on ICC, compiler choose to unroll several element loops (this is "pre-vector"), which seems to help a lot on P2, but not for higher orders.
 
 Yet to investigate:
 - Explain why achieved flops are low.
