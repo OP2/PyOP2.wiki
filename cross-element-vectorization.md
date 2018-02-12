@@ -38,15 +38,15 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 
 ![hex_data](https://github.com/tj-sun/image/blob/master/hex_data.png?)
 
-**quadrilateral**
+**quadrilateral, gcc and icc**
 
 ![helmholtz_quad](https://github.com/tj-sun/image/blob/master/helmholtz_quad.png?)
 
+![helmholtz_quad_icc](https://github.com/tj-sun/image/blob/master/helmholtz_quad_icc.png?)
+
 ![helmholtz_quad_speedup](https://github.com/tj-sun/image/blob/master/helmholtz_quad_speedup.png?)
 
-![quad_data](https://github.com/tj-sun/image/blob/master/quad_data.png?)
-
-![helmholtz_quad](https://github.com/tj-sun/image/blob/master/helmholtz_quad_8.png?)
+![helmholtz_quad_speedup_icc](https://github.com/tj-sun/image/blob/master/helmholtz_quad_speedup_icc.png?)
 
 Yet to investigate:
 - Explain why achieved flops are low.
