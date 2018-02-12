@@ -56,6 +56,13 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 **with and without `# pragma omp simd` for the element loop, icc**
 ![helmholtz_quad_icc_omp](https://github.com/tj-sun/image/blob/master/helmholtz_quad_icc_omp.png?)
 
+**compare `current` with master branch (i.e. codegen via coffee) **
+
+![helmholtz_hex_master](https://github.com/tj-sun/image/blob/master/helmholtz_hex_master.png?)
+
+![helmholtz_quad_master](https://github.com/tj-sun/image/blob/master/helmholtz_quad_master.png?)
+
+
 Yet to investigate:
 - Explain why achieved flops are low.
 - Better measures for flops achieved / peak flops, taking into account of fma and balance of instruction types, and also avx frequency adjustment. [reference](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/performance-xeon-e5-v3-advanced-vector-extensions-paper.pdf)
