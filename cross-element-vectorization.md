@@ -68,14 +68,20 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 
 P4 on hex, 200 x 200 x 200, repeat 10
 
-| instructions  | count         | flops |
-| ------------- |:-------------:| -----:|
-| elements_fp_double_1  | 10,500,000,000 | 10,500,000,000 |
-| elements_fp_double_4  | 395,820,000,000 | 1,583,280,000,000 |
-| fma | 254,800,000,000 |   1,019,200,000,000 |
-| total | 661,120,000,000  | 2,612,980,000,000 |
+data from intel SDE tool
 
-Observations:
+| instructions  | count         | flops | flops % |
+| ------------- |:-------------:| -----:| -----:|
+| elements_fp_double_1  | 10,500,000,000 | 10,500,000,000 | 0.4% |
+| elements_fp_double_4  | 395,820,000,000 | 1,583,280,000,000 | 60.6% |
+| fma | 254,800,000,000 |   1,019,200,000,000 | 39.0% |
+| total | 661,120,000,000  | 2,612,980,000,000 | 100.0% |
+
+- \# flops counted in kernel is 2,677,600,000,000, which is 2% different from what SDE reports.
+- Only 0.4% of total flops are scalar
+- fma instructions account for 39.0% of total flops. Using this ratio, the adjusted single core peak flops on this machine is 40.0 GFlops, and achieved flops % is up to 38.5% (from 26.7%) of peak performance.
+
+**Observations:**
 - For P3 on quads (current code), GCC managed to vectorize the outer loop (over quadratures, which is trip count 4), thus much better performance than ICC, but comparable to ICC with cross-element.
 - Compiled without openmp on ICC, compiler choose to unroll several element loops (this is "pre-vector"), which seems to help a lot on P2, but not for higher orders.
 
