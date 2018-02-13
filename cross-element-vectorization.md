@@ -4,7 +4,7 @@
 
 * Hardware: Haswell i7-4790
 * GCC 7.2 -std=c99 -march=native -O3 -ffast-math -mavx2 -fopenmp
-* ICC 18.0 -std=c99 -march=core-avx2 -O3 -ffast-math -mavx2 -fopenmp
+* ICC 18.0 -std=c99 -march=core-avx2 -O3 -ffast-math -fopenmp
 
    Need to decorate element (inner most) loop with `#pragma omp simd`, otherwise GCC (and ICC as well, though slightly better) tries unroll the element loop and vectorize the outer loop.
 
