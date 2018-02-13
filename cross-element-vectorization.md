@@ -64,6 +64,17 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 
 ![helmholtz_quad_master](https://github.com/tj-sun/image/blob/master/helmholtz_quad_master.png?)
 
+**instruction mix for selected data points**
+
+P4 on hex, 200 x 200 x 200, repeat 10
+
+| instructions  | count         | flops |
+| ------------- |:-------------:| -----:|
+| elements_fp_double_1  | 10,500,000,000 | 10,500,000,000 |
+| elements_fp_double_4  | 395,820,000,000 | 1,583,280,000,000 |
+| fma | 254,800,000,000 |   1,019,200,000,000 |
+| total | 661,120,000,000  | 2,612,980,000,000 |
+
 Observations:
 - For P3 on quads (current code), GCC managed to vectorize the outer loop (over quadratures, which is trip count 4), thus much better performance than ICC, but comparable to ICC with cross-element.
 - Compiled without openmp on ICC, compiler choose to unroll several element loops (this is "pre-vector"), which seems to help a lot on P2, but not for higher orders.
