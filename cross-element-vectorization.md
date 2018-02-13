@@ -83,7 +83,7 @@ data from intel SDE tool
 
 **Observations:**
 - For P3 on quads (current code), GCC managed to vectorize the outer loop (over quadratures, which is trip count 4), thus much better performance than ICC, but comparable to ICC with cross-element.
-- Compiled without openmp on ICC, compiler choose to unroll several element loops (this is "pre-vector"), which seems to help a lot on P2, but not for higher orders. (see source code and optimization report [here](https://gist.github.com/tj-sun/8c3901547b0ddcc04c840515165ad7e8)).
+- Compiled without openmp on ICC, compiler choose to unroll several element loops and interchange with outer loops (this is "pre-vector"), which seems to help a lot on P2, but not for higher orders. (see source code and optimization report [here](https://gist.github.com/tj-sun/8c3901547b0ddcc04c840515165ad7e8)).
 
 Yet to investigate:
 - Explain why achieved flops are low.
