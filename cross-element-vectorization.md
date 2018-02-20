@@ -59,6 +59,10 @@ This assumes all accesses are cache misses. Note that the local arrays are acces
 
 ![helmholtz_hex_8](https://github.com/tj-sun/image/blob/master/helmholtz_hex_8.png?)
 
+**vectorize across layers gives better performance than within layers**
+
+![helmholtz_hex_layers](https://github.com/tj-sun/image/blob/master/helmholtz_hex_layers.png?)
+
 **with and without `# pragma omp simd` for the element loop, icc**
 ![helmholtz_quad_icc_omp](https://github.com/tj-sun/image/blob/master/helmholtz_quad_icc_omp.png?)
 
