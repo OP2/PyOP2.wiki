@@ -99,5 +99,5 @@ Here we plot the ratio of achieved flop rate with batch size 4 against the spec 
 ![helmholtz_quad_compiler](https://github.com/tj-sun/image/blob/master/helmholtz_quad_compiler.png?)
 
 ### Yet to investigate
-[] How to get competitive performance on GCC vs ICC
-[] avx512 (skylake-x)
+- [ ] How to get competitive performance on GCC vs ICC
+- [ ] avx512 (skylake-x)
