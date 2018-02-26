@@ -95,8 +95,64 @@ data from intel SDE tool
 - Compiled without openmp on ICC, compiler choose to unroll several element loops and interchange with outer loops (this is "pre-vector"), which seems to help a lot on P2, but not for higher orders. (see source code and optimization report [here](https://gist.github.com/tj-sun/8c3901547b0ddcc04c840515165ad7e8)).
 
 ### Compiler zoo
-Here we plot the ratio of achieved flop rate with batch size 4 against the spec flop peak, using different compilers. For ISPC, I only used the instruction level parallelism by iterating through elements with `foreach`. Note that the ISPC kernels do not require batching. They do require some minor changes, e.g. labelling data with `uniform` when appropriate.
+Here I plot the ratio of achieved flop rate with batch size 4 against the spec flop peak, using different compilers. For ISPC, I only used the instruction level parallelism by iterating through elements with `foreach`. Note that the ISPC kernels do not require batching. They do require some minor changes, e.g. labelling data with `uniform` when appropriate.
 ![helmholtz_quad_compiler](https://github.com/tj-sun/image/blob/master/helmholtz_quad_compiler.png?)
+
+### Case study of compiler performance
+I try to look into the generated code from different compilers in order to make sense of the difference in performance. The example is P10 on quads. The chart above indicates ICC > Clang > GCC in terms of performance. Data from Intel SDE. The numbers are instruction counts in millions.
+
+| instructions  | gcc | icc | clang | gcc - icc | clang - icc |
+| ------------- |:-------------:|:-----:|:-----:|:-----:|:-----:|
+| mem read 4 bytes | 54.0 | 102.4 | 102.2 | -48.4 | -0.1
+| mem read 8 bytes | 681.1 | 498.0 | 611.0 | 183.1 | 113.0
+| mem read 32 bytes | 1447.8 | 1346.3 | 1620.6 | 101.5 | 274.4
+| mem write 4 bytes | 0.1 | 0.4 | 0.1 | -0.2 | -0.2
+| mem write 8 bytes | 60.5 | 106.1 | 107.1 | -45.6 | 1.0
+| mem write 16 bytes | 175.0 | 0.0 | 0.0 | 175.0 | 0.0
+| mem write 32 bytes | 999.8 | 630.5 | 824.0 | 369.2 | 193.5
+| total | 3418.3 | 2683.6 | 3265.1 | 734.6 | 581.5
+
+Firstly, it looks like GCC and Clang are doing more memory access than ICC. If we look into the move instructions only. For memory reads, we have:
+
+| instructions  | gcc | icc | clang | gcc - icc | clang - icc |
+| ------------- |:-------------:|:-----:|:-----:|:-----:|:-----:|
+| VMOVAPD_YMMqq_MEMqq | 354.2 | 0.0 | 692.8 | 354.2 | 692.8
+| VMOVDQU_YMMqq_MEMqq | 6.0 | 0.0 | 0.0 | 6.0 | 0.0
+| VMOVUPD_YMMqq_MEMqq | 0.0 | 689.8 | 0.0 | -689.8 | -689.8
+| VMOVAPS_YMMqq_MEMqq | 0.0 | 0.0 | 85.0 | 0.0 | 85.0
+| total | 360.2 | 689.8 | 777.8 | -329.5 | 88.0
+
+and for memory writes:
+
+| instructions  | gcc | icc | clang | gcc - icc | clang - icc |
+| ------------- |:-------------:|:-----:|:-----:|:-----:|:-----:|
+| VMOVAPD_MEMqq_YMMqq | 999.8 | 0.0 | 597.4 | 999.8 | 597.4
+| VMOVUPD_MEMqq_YMMqq | 0.0 | 630.5 | 0.0 | -630.5 | -630.5
+| VMOVAPS_MEMqq_YMMqq | 0.0 | 0.0 | 226.3 | 0.0 | 226.3
+| VMOVDQA_MEMqq_YMMqq | 0.0 | 0.0 | 0.4 | 0.0 | 0.4
+| total | 999.8 | 630.5 | 824.0 | 369.2 | 193.5
+
+Note that ICC is issuing unaligned memory operations because *I think* there is no performance penalty for unaligned operations if the data is actually properly aligned. From these two tables, it looks like GCC is issuing less memory reads but more memory writes, and overall GCC has ~ 40 million more move instructions. Clang on the other hand has more memory reads and more memory writes.
+
+Now we look at the FMA instructions. Note that some of these have memory operands, and therefore contribute to the overall memory access statistics:
+
+ | instructions  | gcc | icc | clang | gcc - icc | clang - icc |
+ | ------------- |:-------------:|:-----:|:-----:|:-----:|:-----:|
+ | VFMADD132PD_YMMqq_YMMqq_MEMqq | 1.5 | 0.0 | 76.2 | 1.5 | 76.2
+ | VFMADD132PD_YMMqq_YMMqq_YMMqq | 12.5 | 0.0 | 0.0 | 12.5 | 0.0
+ | VFMADD213PD_YMMqq_YMMqq_MEMqq | 412.5 | 125.0 | 125.0 | 287.5 | 0.0
+ | VFMADD231PD_YMMqq_YMMqq_MEMqq | 178.5 | 427.5 | 576.2 | -249.0 | 148.8
+ | VFMADD231PD_YMMqq_YMMqq_YMMqq | 450.0 | 526.1 | 264.8 | -76.1 | -261.4
+ | VFMADD213PD_YMMqq_YMMqq_YMMqq | 0.0 | 163.9 | 175.2 | -163.9 | 11.4
+ | VFMADD213SD_XMMdq_XMMq_MEMq | 0.0 | 0.0 | 37.5 | 0.0 | 37.5
+ | VFMADD231SD_XMMdq_XMMq_XMMq | 0.0 | 0.0 | 37.5 | 0.0 | 37.5
+ | total | 1055.0 | 1242.5 | 1292.5 | -187.5 | 50.0
+
+Here firstly we observe that GCC issues less FMA instructions, Clang does better but some of the FMA are actually on 2 doubles rather than 4 (XMM registers instead of YMM). ICC has more FMA instructions between registers, i.e. it has less memory accesses.
+
+It is still unclear where the performance difference comes from, but we can hypothesize that:
+- ICC does register allocation better, so that it spills to memory less
+- GCC misses some opportunities to issue FMA instructions
 
 ### Yet to investigate
 - [ ] How to get competitive performance on GCC vs ICC
