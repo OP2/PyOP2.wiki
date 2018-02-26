@@ -5,6 +5,7 @@
 * Hardware: Haswell i7-4790
 * GCC 7.2 -std=c99 -march=native -O3 -ffast-math -mavx2 -fopenmp
 * ICC 18.0 -std=c99 -march=core-avx2 -O3 -ffast-math -fopenmp
+* clang 5.0 -std=c99 -march=native -O3 -ffast-math -mavx2 -fopenmp
 
    Need to decorate element (inner most) loop with `#pragma omp simd`, otherwise GCC (and ICC as well, though slightly better) tries unroll the element loop and vectorize the outer loop.
 
@@ -93,10 +94,10 @@ data from intel SDE tool
 - For P3 on quads (current code), GCC managed to vectorize the outer loop (over quadratures, which is trip count 4), thus much better performance than ICC, but comparable to ICC with cross-element.
 - Compiled without openmp on ICC, compiler choose to unroll several element loops and interchange with outer loops (this is "pre-vector"), which seems to help a lot on P2, but not for higher orders. (see source code and optimization report [here](https://gist.github.com/tj-sun/8c3901547b0ddcc04c840515165ad7e8)).
 
-Yet to investigate:
-- Explain why achieved flops are low.
-- Better measures for flops achieved / peak flops, taking into account of fma and balance of instruction types, and also avx frequency adjustment. [reference](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/performance-xeon-e5-v3-advanced-vector-extensions-paper.pdf)
-- See what frequency I'm running at when running avx2 instructions, maybe also run benchmark to double check peak flops.
-- Why batch size of 8 is better than 4, what batch size is optimal?
-- How come low order on quads are so much worse? (register pressure maybe?)
-- avx512 (skylake)
+### Compiler zoo
+Here we plot the ratio of achieved flop rate with batch size 4 against the spec flop peak, using different compilers. For ISPC, I only used the instruction level parallelism by iterating through elements with `foreach`. Note that the ISPC kernels do not require batching. They do require some minor changes, e.g. labelling data with `uniform` when appropriate.
+![helmholtz_quad_compiler](https://github.com/tj-sun/image/blob/master/helmholtz_quad_compiler.png?)
+
+### Yet to investigate
+[] How to get competitive performance on GCC vs ICC
+[] avx512 (skylake-x)
