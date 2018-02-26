@@ -150,9 +150,21 @@ Now we look at the FMA instructions. Note that some of these have memory operand
 
 Here firstly we observe that GCC issues less FMA instructions, Clang does better but some of the FMA are actually on 2 doubles rather than 4 (XMM registers instead of YMM). ICC has more FMA instructions between registers, i.e. it has less memory accesses.
 
+Indeed, we see GCC and Clang have more ADD and MUL instructions, many of which have memory operand:
+
+ | instructions  | gcc | icc | clang | gcc - icc | clang - icc |
+ | ------------- |:-------------:|:-----:|:-----:|:-----:|:-----:|
+ | VADDPD_YMMqq_YMMqq_MEMqq | 250.0 | 0.0 | 0.0 | 250.0 | 0.0
+ | VMULPD_YMMqq_YMMqq_MEMqq | 217.5 | 90.0 | 52.5 | 127.5 | -37.5
+ | VMULPD_YMMqq_YMMqq_YMMqq | 200.0 | 140.0 | 252.5 | 60.0 | 112.5
+ | VADDPD_YMMqq_YMMqq_YMMqq | 0.0 | 0.5 | 0.0 | -0.5 | -0.5
+ | total | 667.5 | 230.5 | 305.0 | 437.0 | 74.5
+
 It is still unclear where the performance difference comes from, but we can hypothesize that:
-- ICC does register allocation better, so that it spills to memory less
+- ICC does register allocation and/or arithmetic reordering better, so that it spills to memory less
 - GCC misses some opportunities to issue FMA instructions
+
+If these are true, it feels like a uphill battle to drive GCC to get comparable performance against ICC. ISPC might be the solution.
 
 ### Yet to investigate
 - [ ] How to get competitive performance on GCC vs ICC
