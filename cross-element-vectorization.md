@@ -160,6 +160,18 @@ Indeed, we see GCC and Clang have more ADD and MUL instructions, many of which h
  | VADDPD_YMMqq_YMMqq_YMMqq | 0.0 | 0.5 | 0.0 | -0.5 | -0.5
  | total | 667.5 | 230.5 | 305.0 | 437.0 | 74.5
 
+So in summary:
+
+| instructions  | gcc | icc | clang | gcc - icc | clang - icc |
+| ------------- |:-------------:|:-----:|:-----:|:-----:|:-----:|
+| mem write 32 bytes | 999.8 | 630.5 | 824.0 | 369.2 | 193.5
+| -- mem write MOV | 999.8 | 630.5 | 824.0 | 369.2 | 193.5
+| mem read 32 bytes | 1447.8 | 1346.3 | 1620.6 | 101.5 | 274.4
+| -- mem read MOV | 360.2 | 689.8 | 777.8 | -329.5 | 88.0
+| -- mem read FMA | 592.5 | 552.5 | 777.5 | 40.0 | 225.0
+| -- mem read ADD | 250.0 | 0.0 | 0.0 | 250.0 | 0.0
+| -- mem read MUL | 217.5 | 90.0 | 52.5 | 127.5 | -37.5
+
 It is still unclear where the performance difference comes from, but we can hypothesize that:
 - ICC does register allocation and/or arithmetic reordering better, so that it spills to memory less
 - GCC misses some opportunities to issue FMA instructions
