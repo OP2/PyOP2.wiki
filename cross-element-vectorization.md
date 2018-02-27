@@ -166,6 +166,10 @@ It is still unclear where the performance difference comes from, but we can hypo
 
 If these are true, it feels like a uphill battle to drive GCC to get comparable performance against ICC. ISPC might be the solution.
 
+### Some other forms
+Linear elasticity on quadrilaterals, batch size 4, comparing between current master branch, cross element vectorized with GCC and ICC.
+![elasticity_quad_master](https://github.com/tj-sun/image/blob/master/elasticity_quad_master.png?)
+
 ### Yet to investigate
 - [ ] How to get competitive performance on GCC vs ICC
 - [ ] avx512 (skylake-x)
