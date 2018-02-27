@@ -163,6 +163,7 @@ Indeed, we see GCC and Clang have more ADD and MUL instructions, many of which h
 It is still unclear where the performance difference comes from, but we can hypothesize that:
 - ICC does register allocation and/or arithmetic reordering better, so that it spills to memory less
 - GCC misses some opportunities to issue FMA instructions
+- Some of the arithmetic expressions in the kernel are quite long, which means the instructions will have long dependencies. I suspect this should run faster on Broadwell because it has lower latency (3 cycles for ADD and MUL vs 5 cycles on Haswell), which reduces register pressure.
 
 If these are true, it feels like a uphill battle to drive GCC to get comparable performance against ICC. ISPC might be the solution.
 
