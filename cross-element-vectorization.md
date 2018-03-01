@@ -99,7 +99,7 @@ Here I plot the ratio of achieved flop rate with batch size 4 against the spec f
 ![helmholtz_quad_compiler](https://github.com/tj-sun/image/blob/master/helmholtz_quad_compiler.png?)
 
 ### Case study of compiler performance
-I try to look into the generated code from different compilers in order to make sense of the difference in performance. The example is P10 on quads. The chart above indicates ICC > Clang > GCC in terms of performance. Data from Intel SDE. The numbers are instruction counts in millions.
+I try to look into the generated code from different compilers in order to make sense of the difference in performance. The example is P9 on quads. The chart above indicates ICC > Clang > GCC in terms of performance. Data from Intel SDE. The numbers are instruction counts in millions.
 
 | instructions  | gcc | icc | clang | gcc - icc | clang - icc |
 | ------------- |:-------------:|:-----:|:-----:|:-----:|:-----:|
