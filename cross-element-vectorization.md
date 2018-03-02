@@ -188,4 +188,5 @@ Linear elasticity on quadrilaterals, batch size 4, comparing between current mas
 - [ ] avx512 (skylake-x)
 
 ### Fabio's comments
-- Do you do padding+data alignment when running ``master``?
+- Do you do padding+data alignment in ``master``?
+- Do you use ``#pragma omp simd`` in ``master``?
