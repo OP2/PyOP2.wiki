@@ -186,3 +186,6 @@ Linear elasticity on quadrilaterals, batch size 4, comparing between current mas
 ### Yet to investigate
 - [ ] How to get competitive performance on GCC vs ICC
 - [ ] avx512 (skylake-x)
+
+### Fabio's comments
+- Do you do padding+data alignment when running ``master``?
