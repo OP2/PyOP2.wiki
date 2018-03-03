@@ -183,10 +183,18 @@ If these are true, it feels like a uphill battle to drive GCC to get comparable 
 Linear elasticity on quadrilaterals, batch size 4, comparing between current master branch, cross element vectorized with GCC and ICC.
 ![elasticity_quad_master](https://github.com/tj-sun/image/blob/master/elasticity_quad_master.png?)
 
+### Compare with dolfin
+
 ### Yet to investigate
 - [ ] How to get competitive performance on GCC vs ICC
 - [ ] avx512 (skylake-x)
 
 ### Fabio's comments
 - Do you do padding+data alignment in ``master``?
+
+Yes (it does what coffee does)
 - Do you use ``#pragma omp simd`` in ``master``?
+
+No, here I'm only using it to ask the compiler to vectorize the inner most loop instead of trying to do other clear things. It's less obvious which loop you want to vectorize for current master.
+
+I don't think we want to spend more time on improving master, of course you can get better performance if trying really hard for certain examples, but the argument is precisely that you can do this more generally by batching. And we have bigger fish to fry (GPUs etc).
