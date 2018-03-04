@@ -185,6 +185,12 @@ Linear elasticity on quadrilaterals, batch size 4, comparing between current mas
 
 ### Compare with dolfin
 
+Speed up of wall times vs dolfin. Action of helmholtz operator on triangles.
+
+Running dolfin using the docker image. Changed form compiler setting `cpp_optimize_flags` to `O3` from `O2` (this improves performance by roughly 10%), other parameters seem okay. Dolfin run out of memory for degree > 7, which I thought might be due to number of quadrature points, but specifying quadrature degree doesn't fix the problem. It's possible that I'm doing something wrong.
+
+![helmholtz_walltime_dolfin](https://github.com/tj-sun/image/blob/master/helmholtz_walltime_dolfin.png?)
+
 ### Yet to investigate
 - [ ] How to get competitive performance on GCC vs ICC
 - [ ] avx512 (skylake-x)
