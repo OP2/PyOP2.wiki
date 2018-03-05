@@ -204,3 +204,6 @@ Yes (it does what coffee does)
 No, here I'm only using it to ask the compiler to vectorize the inner most loop instead of trying to do other clear things. It's less obvious which loop you want to vectorize for current master.
 
 I don't think we want to spend more time on improving master, of course you can get better performance if trying really hard for certain examples, but the argument is precisely that you can do this more generally by batching. And we have bigger fish to fry (GPUs etc).
+
+(Fabio): I disagree as you're doing a performance comparison (as far as I understand) between cross-element vectorisation and intra-element vectorisation. For an apple-to-apple comparison, you want intra to be as good as it can be. Without a ``#pragma omp simd``, how can you even be sure a loop (the innermost) was vectorised?
+I'm not even sure whether we can talk about a generalisation, as you're interchanging the loop ordering to do batch vectorisation.
