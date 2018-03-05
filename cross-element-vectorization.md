@@ -214,16 +214,21 @@ To batch the kernel, we introduce another loop dimension which results in a diff
 
 (Fabio)
 > Why do you think that vectorizing the innermost loop gives the better performance *in general*
+
 I don't
 
 > Don't you need to try vectorizing the outer loop as well since that might be better
+
 Yes. It might be. 
 
 > I would argue that we need to change instruction scheduling among other things
+
 Not sure what you mean by that, or at least what would it imply
 
 > Again, the argument is precisely that inter-element allows us to do better without thinking too hard, as we know that vectorizing the innermost loop will give better performance in most cases.
+
 I disagree again. *We* are the compiler, so we *do have* to think to generate what's best, in each case. That "inter-element allows us to do better" is a worrying statement because it's very, very general (what problem, what discretisation, etc)
 
 > To batch the kernel, we introduce another loop dimension which results in a different loop anyway, what do you mean by interchanging loop ordering?
+
 I was merely arguing about saying one is a generalisation of the other
