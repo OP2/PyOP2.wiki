@@ -207,3 +207,7 @@ I don't think we want to spend more time on improving master, of course you can 
 
 (Fabio): I disagree as you're doing a performance comparison (as far as I understand) between cross-element vectorisation and intra-element vectorisation. For an apple-to-apple comparison, you want intra to be as good as it can be. Without a ``#pragma omp simd``, how can you even be sure a loop (the innermost) was vectorised?
 I'm not even sure whether we can talk about a generalisation, as you're interchanging the loop ordering to do batch vectorisation.
+
+Why do you think that vectorizing the innermost loop gives the better performance *in general*? Don't you need to try vectorizing the outer loop as well since that might be better? To go down that rabbit hole, I would argue that we need to change instruction scheduling among other things, to "be sure" that we have the best performance possible for the intra-element case. Again, the argument is precisely that inter-element allows us to do better without thinking too hard, as we know that vectorizing the innermost loop will give better performance in most cases.
+
+To batch the kernel, we introduce another loop dimension which results in a different loop anyway, what do you mean by interchanging loop ordering?
