@@ -225,11 +225,17 @@ Yes. It might be.
 
 Not sure what you mean by that, or at least what would it imply
 
->> Again, the argument is precisely that inter-element allows us to do better without thinking too hard, as we know that vectorizing the innermost loop will give better performance in most cases.
+>>> Again, the argument is precisely that inter-element allows us to do better without thinking too hard, as we know that vectorizing the innermost loop will give better performance in most cases.
 
-> I disagree again. *We* are the compiler, so we *do have* to think to generate what's best, in each case. That "inter-element allows us to do better" is a worrying statement because it's very, very general (what problem, what discretisation, etc)
+>> I disagree again. *We* are the compiler, so we *do have* to think to generate what's best, in each case. That "inter-element allows us to do better" is a worrying statement because it's very, very general (what problem, what discretisation, etc)
 
-To clarify (again), I'm not saying the master code represents the best possible performance on intra-vectorization. I agree that trying something simple such as marking the inner-most loop with simd is a valid test case. But you have to stop somewhere unless you can argue that there is a good heuristics (weighted by implementation cost) which works for most cases. At the end of the day, what matters is what we can deploy in production.
+> To clarify (again), I'm not saying the master code represents the best possible performance on intra-vectorization. I agree that trying something simple such as marking the inner-most loop with simd is a valid test case. But you have to stop somewhere unless you can argue that there is a good heuristics (weighted by implementation cost) which works for most cases. 
+
+Yes, stopping to padding+data alignment+pragma simd (as my paper suggests) is a good point. Not doing these very basic yet particularly effective things would make the comparison weak (in my view). 
+
+> At the end of the day, what matters is what we can deploy in production.
+
+Deploying is surely fundamental, but a solid experimentation is at least as important.
 
 > To batch the kernel, we introduce another loop dimension which results in a different loop anyway, what do you mean by interchanging loop ordering?
 
