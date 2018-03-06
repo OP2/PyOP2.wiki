@@ -231,7 +231,9 @@ Not sure what you mean by that, or at least what would it imply
 
 > To clarify (again), I'm not saying the master code represents the best possible performance on intra-vectorization. I agree that trying something simple such as marking the inner-most loop with simd is a valid test case. But you have to stop somewhere unless you can argue that there is a good heuristics (weighted by implementation cost) which works for most cases. 
 
-Yes, stopping to padding+data alignment+pragma simd (as my paper suggests) is a good point. Not doing these very basic yet particularly effective things would make the comparison weak (in my view). 
+> Yes, stopping to padding+data alignment+pragma simd (as my paper suggests) is a good point. Not doing these very basic yet particularly effective things would make the comparison weak (in my view). 
+
+I don't agree this is basic, the concept is simple, but which loop to add pragma simd? which dimension to pad and align? Why not do loop interchange? Why not do loop fusion? I will of course do some checks to make sure that the compiler is not doing something complete stupid, but I have ZERO interest in trying to reason about all these to make intra run as fast as possible. Not having to do these is precisely why we want to do inter.
 
 > At the end of the day, what matters is what we can deploy in production.
 
