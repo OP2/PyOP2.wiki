@@ -225,15 +225,17 @@ Yes. It might be.
 
 Not sure what you mean by that, or at least what would it imply
 
->>> Again, the argument is precisely that inter-element allows us to do better without thinking too hard, as we know that vectorizing the innermost loop will give better performance in most cases.
+>>>>> Again, the argument is precisely that inter-element allows us to do better without thinking too hard, as we know that vectorizing the innermost loop will give better performance in most cases.
 
->> I disagree again. *We* are the compiler, so we *do have* to think to generate what's best, in each case. That "inter-element allows us to do better" is a worrying statement because it's very, very general (what problem, what discretisation, etc)
+>>>> I disagree again. *We* are the compiler, so we *do have* to think to generate what's best, in each case. That "inter-element allows us to do better" is a worrying statement because it's very, very general (what problem, what discretisation, etc)
 
-> To clarify (again), I'm not saying the master code represents the best possible performance on intra-vectorization. I agree that trying something simple such as marking the inner-most loop with simd is a valid test case. But you have to stop somewhere unless you can argue that there is a good heuristics (weighted by implementation cost) which works for most cases. 
+>>> To clarify (again), I'm not saying the master code represents the best possible performance on intra-vectorization. I agree that trying something simple such as marking the inner-most loop with simd is a valid test case. But you have to stop somewhere unless you can argue that there is a good heuristics (weighted by implementation cost) which works for most cases. 
 
-> Yes, stopping to padding+data alignment+pragma simd (as my paper suggests) is a good point. Not doing these very basic yet particularly effective things would make the comparison weak (in my view). 
+>> Yes, stopping to padding+data alignment+pragma simd (as my paper suggests) is a good point. Not doing these very basic yet particularly effective things would make the comparison weak (in my view). 
 
-I don't agree this is basic, the concept is simple, but which loop to add pragma simd? which dimension to pad and align? Why not do loop interchange? Why not do loop fusion? I will of course do some checks to make sure that the compiler is not doing something complete stupid, but I have ZERO interest in trying to reason about all these to make intra run as fast as possible. Not having to do these is precisely why we want to do inter.
+> I don't agree this is basic, the concept is simple, but which loop to add pragma simd? which dimension to pad and align? Why not do loop interchange? Why not do loop fusion? I will of course do some checks to make sure that the compiler is not doing something complete stupid, but I have ZERO interest in trying to reason about all these to make intra run as fast as possible. Not having to do these is precisely why we want to do inter.
+
+My paper shows a very good way to do intra-kernel vectorisation. Of course you can completely ignore both the paper and what I'm saying here; in the end, it's your work.
 
 > At the end of the day, what matters is what we can deploy in production.
 
