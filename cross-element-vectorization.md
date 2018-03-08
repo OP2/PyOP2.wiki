@@ -1,3 +1,5 @@
+## I'm in the middle of re-organizing this, apologies for the mess
+
 ### Preliminary cross-element vectorization results
 
 **Assembling action of Helmholtz**
